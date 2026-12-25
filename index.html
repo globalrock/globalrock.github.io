@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="从岩石图鉴和互动地质剖面认识颗粒、层理与峡谷。探索岩石循环、矿物鉴定、地质年代与澳大利亚地貌。">
+<title>地球剖面｜野外地质博物馆</title>
+<link rel="stylesheet" href="assets/geology.css?v=20261226museum1">
+<script src="assets/geology.js?v=20261226museum1" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-head"><div class="wrap head-inner">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span><span>地球剖面<small>野外地质博物馆</small></span></a>
+<nav aria-label="展厅导航"><a href="#atlas">岩石图鉴</a><a href="#cycle">岩石循环</a><a href="#minerals">矿物鉴定</a><a href="#time">地质年代</a><a href="#landscape">地貌奇观</a><a href="#australia">澳洲地质</a><a href="#observe">野外指南</a><a href="#quiz">随堂测验</a></nav>
+<a class="return" href="https://cysfly-server.go.altare.global/"><span aria-hidden="true">↖</span> 双站预览</a>
+</div></header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="intro-title">
+<div class="intro">
+<p class="eyebrow"><span>01</span> 地貌展厅</p>
+<h1 id="intro-title">一块石头，<br><em>藏着地球史。</em></h1>
+<p class="lead">从颗粒、层理和气孔看起。把手里的一块石头，放回形成它的山川。</p>
+<a class="primary" href="#atlas">进入岩石图鉴 <span aria-hidden="true">↓</span></a>
+<p class="collection-note"><span aria-hidden="true"></span> 8 个专题 <b>·</b> 6 张图鉴 <b>·</b> 5 道挑战题</p>
+</div>
+<figure class="exhibit">
+<div class="exhibit-head"><b>图 01</b><span>河流下切演示</span><span>简化剖面</span></div>
+<div class="canyon-frame">
+<svg id="canyon" viewBox="0 0 640 360" role="img" aria-label="峡谷形成示意，蓝色标记河流" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="earth-grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" stroke="#94a0a0" opacity=".15" fill="none"/></pattern>
+<pattern id="sediment-grain" width="38" height="17" patternUnits="userSpaceOnUse"><path d="M0 3h9m6 9h17m5-8h1" stroke="#fff0d6" opacity=".19" fill="none"/><circle cx="12" cy="7" r="1" fill="#3b322d" opacity=".45"/></pattern>
+<clipPath id="strata-mask"><path id="earth-clip" d="M0 102H293L310 117H330L347 102H640V360H0Z"/></clipPath>
+</defs>
+<rect width="640" height="360" fill="#222a2c"/>
+<path d="M0 84Q110 41 190 77T356 62T505 66T640 58V110H0Z" fill="#303b3b"/>
+<path d="M0 78Q107 31 191 66T360 53T501 53T640 45M0 65Q106 22 191 54T359 41T502 41T640 33" stroke="#65716b" opacity=".42" fill="none"/>
+<rect width="640" height="360" fill="url(#earth-grid)"/>
+<g clip-path="url(#strata-mask)">
+<rect y="100" width="640" height="260" fill="#575d54"/>
+<path fill="#a97950" d="M0 100H640V153L524 142 441 156 309 149 190 155 93 147 0 154Z"/>
+<path fill="#d0a373" d="m0 154 93-7 97 8 119-6 132 7 83-14 116 11v37l-116-4-110 15-115-10-124 8-100-9-75 10Z"/>
+<path fill="#8e604b" d="m0 200 75-10 100 9 124-8 115 10 110-15 116 4v56l-124-6-117 12-107-5-109 9-101-9-82 9Z"/>
+<path fill="#b68864" d="m0 256 82-9 101 9 109-9 107 5 117-12 124 6v41l-129-6-124 13-91-5-112 10-105-8-79 7Z"/>
+<rect y="100" width="640" height="260" fill="url(#sediment-grain)"/>
+</g>
+<path id="earth-edge" d="M0 102H293L310 117H330L347 102H640" fill="none" stroke="#edcaa5" stroke-width="2"/>
+<path id="river-line" d="M305 114Q320 119 335 114" fill="none" stroke="#8fdbf2" stroke-linecap="round" stroke-width="6"/>
+<g fill="none" stroke="#f7eed8" stroke-opacity=".53" stroke-width="1"><path d="M30 307v25h25M610 307v25h-25M30 52V28h25M610 52V28h-25"/></g>
+</svg>
+<span class="river-key"><i aria-hidden="true"></i> 河流</span>
+</div>
+<figcaption class="exhibit-caption">
+<p class="phase-number" id="phase-number" aria-hidden="true">阶段 01 / 03</p>
+<div class="phase-copy" aria-live="polite"><strong id="phase-title">河流在地表流过</strong><p id="phase-desc">河水沿低处流动，剖面上还看不到明显的峡谷。</p></div>
+<div id="canyon-control" hidden>
+<label for="depth">拖动时间轴，观察峡谷怎样变深</label>
+<input id="depth" type="range" min="0" max="100" value="0" aria-describedby="phase-desc" aria-valuetext="阶段 1：河流在地表流过">
+<div class="range-legend" aria-hidden="true"><span>地表流水</span><span>河道下切</span><span>谷壁后退</span></div>
+</div>
+<noscript><p><a href="#landscape">查看完整三阶段示意 ↓</a></p></noscript>
+</figcaption>
+</figure>
+</section>
+<section id="atlas" class="atlas"><div class="wrap">
+<p class="eyebrow"><span>02</span> 岩石图鉴</p>
+<div class="section-head"><h2>从三类岩石开始。</h2><p>先看颗粒与结构，再想它如何形成。<br>照片包含标本和露头，各图比例不同。</p></div>
+<div class="atlas-controls" id="atlas-controls" hidden><div class="filters" role="group" aria-label="筛选岩石类别">
+<button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="igneous" aria-pressed="false">火成岩</button><button type="button" data-filter="sedimentary" aria-pressed="false">沉积岩</button><button type="button" data-filter="metamorphic" aria-pressed="false">变质岩</button>
+</div><p id="rock-count" role="status">显示 6 张图鉴卡</p></div>
+<div class="specimens"><article class="specimen" data-family="igneous"><div class="specimen-media"><img src="assets/rock-0.jpg" alt="粉红色与灰黑色矿物晶粒相互嵌合的花岗岩" width="800" height="593" loading="lazy"><span aria-hidden="true">馆藏图鉴 / 01</span></div><div class="specimen-text"><p class="eyebrow">火成岩</p><h3>花岗岩</h3><p>留意肉眼可见、相互嵌合的晶粒。</p><details><summary>怎么看</summary><p>岩浆在地下缓慢冷却结晶；不要只凭浅色判断。</p></details></div></article><article class="specimen" data-family="igneous"><div class="specimen-media"><img src="assets/rock-1.jpg" alt="灰色玄武岩表面密布大小不一的气孔，右上方有硬币作参照" width="704" height="528" loading="lazy"><span aria-hidden="true">馆藏图鉴 / 02</span></div><div class="specimen-text"><p class="eyebrow">火成岩</p><h3>玄武岩</h3><p>通常呈细粒，有些样本能看到气孔。</p><details><summary>怎么看</summary><p>由岩浆喷出后冷却形成；没有气孔也不能排除。</p></details></div></article><article class="specimen" data-family="sedimentary"><div class="specimen-media"><img src="assets/rock-2.jpg" alt="砂岩露头上倾斜的细层与冲刷面，地质锤作参照" width="800" height="630" loading="lazy"><span aria-hidden="true">馆藏图鉴 / 03</span></div><div class="specimen-text"><p class="eyebrow">沉积岩</p><h3>砂岩</h3><p>近看有没有砂粒和颗粒边界。</p><details><summary>怎么看</summary><p>砂级沉积物经压实、胶结形成；颜色不是主要判据。</p></details></div></article><article class="specimen" data-family="sedimentary"><div class="specimen-media"><img src="assets/rock-3.jpg" alt="贝壳石灰岩中密集的浅色贝壳化石碎片" width="800" height="527" loading="lazy"><span aria-hidden="true">馆藏图鉴 / 04</span></div><div class="specimen-text"><p class="eyebrow">沉积岩</p><h3>石灰岩</h3><p>观察新鲜断面，有些样本保留化石碎片。</p><details><summary>怎么看</summary><p>主要由碳酸钙矿物组成；仅凭照片不宜定名。</p></details></div></article><article class="specimen" data-family="metamorphic"><div class="specimen-media"><img src="assets/rock-4.jpg" alt="灰色板岩露头沿近乎平行的劈理面分裂成薄板" width="800" height="600" loading="lazy"><span aria-hidden="true">馆藏图鉴 / 05</span></div><div class="specimen-text"><p class="eyebrow">变质岩</p><h3>板岩</h3><p>留意是否容易沿较平整的面分开。</p><details><summary>怎么看</summary><p>泥质岩石可在低级变质条件下形成板岩；容易与薄层沉积岩混淆。</p></details></div></article><article class="specimen" data-family="metamorphic"><div class="specimen-media"><img src="assets/rock-5.jpg" alt="片麻岩标本中深浅相间、起伏弯曲的矿物条带" width="600" height="361" loading="lazy"><span aria-hidden="true">馆藏图鉴 / 06</span></div><div class="specimen-text"><p class="eyebrow">变质岩</p><h3>片麻岩</h3><p>寻找浅色与深色矿物构成的条带。</p><details><summary>怎么看</summary><p>矿物可在变质过程中重结晶与重新分布；条带不等于沉积层。</p></details></div></article></div>
+<p class="photo-credits">图片来源为 Wikimedia Commons（已压缩，部分已缩小） · <span><a href="https://commons.wikimedia.org/wiki/File:Granite_BALMORAL.jpg">花岗岩</a> Lysippos（<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>）</span> · <span><a href="https://commons.wikimedia.org/wiki/File:VesicularBasalt1.jpg">玄武岩</a> Jstuby（公共领域）</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Logan_Formation_Cross_Bedding_Scour.jpg">砂岩</a> Wilson44691（公共领域）</span> · <span><a href="https://commons.wikimedia.org/wiki/File:CoquinaClose.jpg">石灰岩</a> Wilson44691（公共领域）</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Slate_(Knife_Lake_Formation,_metamorphism_at_2.7_Ga,_Neoarchean;_Rt._135_roadcut,_Gilbert,_Minnesota,_USA)_3_(23140002749).jpg">板岩</a> James St. John（<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>）</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Gneiss.jpg">片麻岩</a> Siim（<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>）</span></p>
+</div></section>
+<section id="cycle" class="hall "><div class="wrap"><p class="eyebrow"><span>03</span> 岩石循环</p><h2>一粒砂，能走多远？</h2>
+<p>沿箭头追踪一条可能的路径。每一步都需要特定条件，一块岩石也可能在同一阶段停留数亿年。</p>
+<ol class="loop"><li>岩浆<span>冷却、凝固</span></li><li>火成岩<span>风化、侵蚀、搬运与沉积</span></li><li>沉积物<span>压实、胶结</span></li><li>沉积岩<span>固态变质</span></li><li>变质岩<span>部分熔融，回到岩浆 ↺</span></li></ol>
+<div class="pair"><div><h3>沿着石英走</h3><p>花岗岩风化后，较耐风化的石英颗粒进入河道。砂粒在河床沉积，埋藏后被矿物胶结成砂岩。富石英砂岩遇热受压，晶粒重结晶并相互嵌合，可形成石英岩。</p></div>
+<div><h3>循环还有捷径</h3><p>玄武岩埋入地下也能直接变质。任何一类岩石抬升出露后都可再度风化。变质作用主要发生在固态，发生部分熔融后，分离出来的熔体又能形成新的火成岩。</p></div></div></div></section>
+<section id="minerals" class="hall landscape"><div class="wrap"><p class="eyebrow"><span>04</span> 矿物鉴定</p><h2>同样透明，怎样分辨？</h2>
+<div class="gallery"><figure><img loading="lazy" src="assets/geo-quartz.webp" alt="透明石英晶簇，晶尖呈锥状"><figcaption><h3>石英</h3><p>转动观察贝壳状断口，晶体外形规则，却很难沿固定平面劈开。</p><small><a href="https://commons.wikimedia.org/wiki/File:Quartz_Br%C3%A9sil.jpg">原图</a> · Didier Descouens · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure><figure><img loading="lazy" src="assets/geo-feldspar.webp" alt="粉褐色的块状正长石晶体"><figcaption><h3>正长石</h3><p>长石家族的一员。找两个近乎垂直的光亮平面，像书本的一角。</p><small><a href="https://commons.wikimedia.org/wiki/File:OrthoclaseBresil.jpg">原图</a> · Didier Descouens · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure><figure><img loading="lazy" src="assets/geo-mica.webp" alt="钠长石上浅色片状白云母"><figcaption><h3>白云母</h3><p>云母家族的一员。薄片可弯曲并回弹，侧面像叠起的书页。</p><small><a href="https://commons.wikimedia.org/wiki/File:Muscovite-Albite-122887.jpg">原图</a> · Rob Lavinsky，<a href="https://www.irocks.com/">iRocks.com</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure><figure><img loading="lazy" src="assets/geo-calcite.webp" alt="透明的冰洲石解理块"><figcaption><h3>方解石</h3><p>透明品种称冰洲石。隔着合适方向的晶体看一条线，双折射会让它变成两条。</p><small><a href="https://commons.wikimedia.org/wiki/File:Estonian_Museum_of_Natural_History_Specimen_No_182279_photo_%28g28_g28-218_1_jpg%29.jpg">原图</a> · Mai Seppel · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure></div>
+<table><caption>常见矿物鉴定表</caption><thead><tr><th>矿物</th><th>摩氏硬度</th><th>条痕</th><th>解理</th></tr></thead><tbody>
+<tr><th>石英</th><td>7</td><td>白色</td><td>无明显解理</td></tr>
+<tr><th>正长石</th><td>6</td><td>白色</td><td>两组，约成直角</td></tr>
+<tr><th>白云母</th><td>2～2.5</td><td>白色</td><td>一组，极完全</td></tr>
+<tr><th>方解石</th><td>3</td><td>白色</td><td>三组，不成直角，呈菱面体</td></tr></tbody></table>
+<p>条痕指矿物粉末的颜色。这四种都呈白色，单靠条痕难以区分。硬矿物还可能划伤无釉瓷板，留下瓷粉。解理是矿物沿特定方向破裂的性质，观察时要区分破裂面和天然晶面。</p>
+<h3>摩氏硬度阶梯 · 从软到硬</h3><ol class="scale"><li><b>1</b>滑石</li><li><b>2</b>石膏</li><li><b>3</b>方解石</li><li><b>4</b>萤石</li><li><b>5</b>磷灰石</li><li><b>6</b>正长石</li><li><b>7</b>石英</li><li><b>8</b>黄玉</li><li><b>9</b>刚玉</li><li><b>10</b>金刚石</li></ol>
+<p>硬度表示抵抗刻划的能力，级差并不等距。普通玻璃约为 5.5，石英能刻划它，方解石通常不能。只在获准用于实验的样品上测试，擦去粉末后再检查是否留下凹痕。</p></div></section>
+<section id="time" class="hall "><div class="wrap"><p class="eyebrow"><span>05</span> 地质年代</p><h2>越往下，年代越久吗？</h2>
+<div class="pair"><div><h3>地层叠覆原理</h3><p>在未倒转的连续沉积层中，先沉积的层在下，后沉积的层在上。强烈褶皱可能使岩层倒转，断层也会造成重复或缺失。遇到侵蚀面，两层相邻的岩石之间可能隔着漫长的时间。</p>
+<table><caption>简明地质年代表 · 上新下老</caption><tbody>
+<tr><th>新生代</th><td>约 6600 万年前至今</td><td>哺乳动物繁盛</td></tr>
+<tr><th>中生代</th><td>约 2.52 亿至 6600 万年前</td><td>恐龙繁盛</td></tr>
+<tr><th>古生代</th><td>约 5.39 亿至 2.52 亿年前</td><td>陆生植物扩展</td></tr>
+<tr><th>前寒武纪</th><td>约 46 亿至 5.39 亿年前</td><td>早期生命出现</td></tr></tbody></table>
+<p>前寒武纪统称冥古宙、太古宙和元古宙。表中各行时长不同，界线取近似值。<a href="https://stratigraphy.org/chart/">查看国际年代地层表 ↗</a></p></div><figure><img loading="lazy" src="assets/geo-fossil.webp" alt="盘卷的菊石壳上排列着放射状肋纹"><figcaption><h3>菊石化石</h3><p>菊石是已灭绝的海洋头足动物。壳体被泥砂快速掩埋后，可能被矿物替代，也可能溶解留下印模，空腔再被填充形成铸型。</p><p>某些菊石种分布广、延续时间短，可用于对比两地岩层的相对年代。要估算具体年龄，还可测定上下火山灰层中锆石的同位素年龄。</p><small><a href="https://commons.wikimedia.org/wiki/File:Pleuroceras_solare%2C_Little_Switzerland%2C_Bavaria%2C_Germany.jpg">原图</a> · Llez（H. Zell） · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure></div></div></section>
+<section id="landscape" class="hall landscape"><div class="wrap"><p class="eyebrow"><span>06</span> 地貌奇观</p><h2>水、火与风留下的形状。</h2>
+<div class="gallery"><figure><img loading="lazy" src="assets/geo-canyon.webp" alt="阳光下层层退缩的台阶状谷壁"><figcaption><h3>科罗拉多大峡谷</h3><p>科罗拉多河下切高原，支流和崩塌拓宽谷地。抗侵蚀能力强的岩层常形成陡壁，较弱的岩层多退成缓坡。</p><small><a href="https://commons.wikimedia.org/wiki/File:Canyon_River_Tree_%28165872763%29.jpeg">原图</a> · Lennart Sikkema · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></small></figcaption></figure><figure><img loading="lazy" src="assets/geo-basalt.webp" alt="海岸上密集排列的多边形玄武岩柱顶面"><figcaption><h3>巨人堤道</h3><p>玄武质熔岩冷却收缩，裂缝向内部延伸，形成柱状节理。柱轴大致垂直于冷却面，横截面常有五到七条边。</p><small><a href="https://commons.wikimedia.org/wiki/File:Causeway-code_poet-4.jpg">原图</a> · code poet · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption></figure><figure><img loading="lazy" src="assets/geo-karst.webp" alt="漓江两岸陡峭的石灰岩峰丛与孤峰"><figcaption><h3>漓江峰林</h3><p>雨水吸收土壤中的二氧化碳，沿裂隙溶蚀石灰岩。地下水道扩展、地表降低，残留的岩体形成喀斯特峰林。</p><small><a href="https://commons.wikimedia.org/wiki/File:87340-Li-River_%2829881879337%29.jpg">原图</a> · xiquinhosilva · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></small></figcaption></figure><figure><img loading="lazy" src="assets/geo-dune.webp" alt="斜阳下沙脊两侧明暗分明"><figcaption><h3>马斯帕洛马斯沙丘</h3><p>风把沙粒沿迎风坡向上搬运。沙粒越过脊线后在背风坡堆积、滑落，主风向稳定时沙丘可逐渐向下风方向移动。</p><small><a href="https://commons.wikimedia.org/wiki/File:Dunas_de_Maspalomas.jpg">原图</a> · Himarerme · 公共领域</small></figcaption></figure></div><h3>剖面回放 · 河流如何切出峡谷？</h3><div class="stages"><figure><svg role="img" aria-label="① 河流（蓝色）在地表流过" viewBox="0 0 180 150" width="100%"><path fill="#ba8c64" d="M0 30H75L82 42H98L105 30H180V150H0Z"/><path fill="#97826c" d="M0 118H180V150H0Z" opacity=".8"/><path stroke="#1f6f8b" stroke-width="6" d="M82 39H98"/></svg><figcaption>① 河流（蓝色）在地表流过</figcaption></figure><figure><svg role="img" aria-label="② 河道下切，谷底变深" viewBox="0 0 180 150" width="100%"><path fill="#ba8c64" d="M0 30H62L84 92H96L118 30H180V150H0Z"/><path fill="#97826c" d="M0 118H180V150H0Z" opacity=".8"/><path stroke="#1f6f8b" stroke-width="6" d="M84 89H96"/></svg><figcaption>② 河道下切，谷底变深</figcaption></figure><figure><svg role="img" aria-label="③ 继续下切，谷壁崩落后退" viewBox="0 0 180 150" width="100%"><path fill="#ba8c64" d="M0 30H20L45 70 58 76 80 128H100L122 76 135 70 160 30H180V150H0Z"/><path fill="#97826c" d="M0 118H180V150H0Z" opacity=".8"/><path stroke="#1f6f8b" stroke-width="6" d="M80 125H100"/></svg><figcaption>③ 继续下切，谷壁崩落后退</figcaption></figure></div>
+<p class="stage-note">简化示意，不代表具体地点或实际比例。</p>
+</div></section>
+<section id="australia" class="hall "><div class="wrap"><p class="eyebrow"><span>07</span> 澳洲地质</p><h2>从悉尼海崖到红土腹地。</h2>
+<div class="gallery"><figure><img loading="lazy" src="assets/geo-sydney.webp" alt="悉尼港入口的水平层状砂岩海崖"><figcaption><h3>悉尼北角</h3><p>三叠纪的河流在悉尼盆地留下厚层砂。今天，海浪沿砂岩节理冲刷，崖脚被掏蚀后，上方岩块可能沿裂隙崩落。</p><small><a href="https://commons.wikimedia.org/wiki/File:Stunning_Cliffs_at_Nth_Head_in_Sydney.jpg">原图</a> · Chris Abbott · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure><figure><img loading="lazy" src="assets/geo-uluru.webp" alt="红色岩壁上的纵向沟槽"><figcaption><h3>乌鲁鲁</h3><p>这座岩体主要由长石砂岩组成。原来近水平的沉积层经构造运动变得近乎直立，表层含铁矿物氧化，留下醒目的红褐色。</p><small><a href="https://commons.wikimedia.org/wiki/File:ULURU.jpg">原图</a> · Ek2030372672 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure><figure><img loading="lazy" src="assets/geo-blue.webp" alt="日落时分并排耸立的砂岩岩柱"><figcaption><h3>蓝山三姐妹峰</h3><p>流水沿高原裂隙侵蚀，风化和崩塌让崖缘逐步后退。三根相邻的砂岩柱记录了原先连成一片的崖壁如何被分割。</p><small><a href="https://commons.wikimedia.org/wiki/File:Three_Sisters_Sunset.jpg">原图</a> · <a href="https://www.jjharrison.com.au/">JJ Harrison</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure><figure><img loading="lazy" src="assets/geo-opal.webp" alt="手指间的蛋白石闪现绿色与橙红色"><figcaption><h3>库伯佩迪蛋白石</h3><p>富硅水溶液进入沉积岩的孔隙和裂缝，沉积出含水的非晶质二氧化硅。贵蛋白石中规则排列的微小硅球使光发生衍射，转动时可见变彩。</p><small><a href="https://commons.wikimedia.org/wiki/File:Coober_Pedy_Opal_2.jpg">原图</a> · Dpulitzer · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure></div><details><summary>切换观察尺度 · 乌鲁鲁俯瞰图</summary><figure><img loading="lazy" src="assets/geo-orbit.webp" alt="太空俯视下荒漠中突起的岩体与阴影"><figcaption><h3>从太空看乌鲁鲁</h3><p>对照地面照片，追踪岩体边缘与周围平原的交界。深色阴影提示起伏，无法直接用它判断岩石的颜色。</p><small><a href="https://commons.wikimedia.org/wiki/File:Uluru_from_above_Iss049e010638_lrg.jpg">原图</a> · 美国国家航空航天局约翰逊航天中心（NASA/JSC） · 公共领域</small></figcaption></figure></details></div></section>
+<section id="observe" class="wrap field">
+<p class="eyebrow"><span>08</span> 野外指南</p>
+<h2>观察一块石头，不靠猜颜色。</h2>
+<ol class="steps"><li><h3>看颗粒</h3><p>是否肉眼可见？是圆磨颗粒，还是嵌合晶粒？</p></li><li><h3>看结构</h3><p>有没有层、条带、气孔，或者重复的纹理？</p></li><li><h3>记地点和尺度</h3><p>原地拍摄，画面中放一把尺。不在受保护区域采样。</p></li></ol>
+<div class="pair"><div><h3>出发前清点</h3><p>带好手持放大镜、刻度尺、铅笔、记录本、相机和离线地图。准备饮水、防晒用品、防滑鞋与急救包。查天气、潮汐和步道公告，把路线与预计返回时间留给联系人。</p></div>
+<div><h3>到达露头后</h3><p>沿开放步道观察，远离崖边、落石区和浪涌可达的岩台。遇雷雨或上游暴雨预警，避开狭谷和沟道。遵守当地文化与保护规定，未经许可不敲取标本。</p></div></div>
+<details><summary>展开一则野外记录示例</summary><p>观察点 01 · 上午九时 · 步道观景台，镜头朝东。全景照记录岩层延伸方向，近景照包含十厘米标尺。可见砂粒和成组倾斜的细层，部分细层被上方界面截断。初步推测为交错层理，水流或风都可能形成，还需沿层追踪并比较粒度。</p></details></section>
+<section id="quiz" class="hall "><div class="wrap"><p class="eyebrow"><span>09</span> 随堂测验</p><h2>你读懂了哪些线索？</h2>
+<p>每题单选，五题全部完成后提交，查看得分和逐题讲解。</p><form id="test"><noscript>请启用浏览器脚本后参加测验。</noscript></form></div></section>
+</main>
+<footer><div class="wrap footer-inner"><strong>地球剖面</strong><p>照片来自维基共享资源，均经缩放或压缩，各图沿用所标许可。<a href="#main">回到顶部 ↑</a></p><a href="https://cysfly-server.go.altare.global/">返回双站预览 ↗</a></div></footer>
+<dialog id="specimen-dialog" aria-labelledby="dialog-title"><div class="dialog-bar"><h2 id="dialog-title">岩石照片</h2><form method="dialog"><button type="submit" autofocus>关闭大图</button></form></div><img id="dialog-image" alt=""><p>各图比例不同，请勿直接比较岩石大小。</p></dialog>
+</body>
+</html>
