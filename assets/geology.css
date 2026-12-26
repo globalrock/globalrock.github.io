@@ -164,13 +164,13 @@ nav{gap:clamp(10px,1.7vw,26px)}
 #test button{border:none}
 #score{font-size:1.35rem;margin-top:18px}
 @media(max-width:1050px){
-  nav{order:3;width:100%;display:grid;grid-template-columns:repeat(8,1fr);gap:0;border-top:1px solid var(--line)}
+  nav{order:3;width:100%;display:grid;grid-template-columns:repeat(9,1fr);gap:0;border-top:1px solid var(--line)}
   nav a{justify-content:center}
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
   .head-inner{padding-top:8px;gap:4px}
 }
 @media(max-width:760px){
-  nav{grid-template-columns:repeat(4,1fr)}
+  nav{grid-template-columns:repeat(3,1fr)}
   nav a{font-size:.83rem}
   .loop,.pair{grid-template-columns:1fr}
   .loop li{padding:10px 16px}
@@ -181,3 +181,22 @@ nav{gap:clamp(10px,1.7vw,26px)}
   #test label{display:flex}
 }
 @media(max-width:560px){.gallery{grid-template-columns:1fr;gap:32px}}
+
+#rock-search{color-scheme:light;min-height:44px;padding:7px 12px;width:min(100%,18rem);background:#fffaf0;color:var(--paper-ink);border:1px solid #92846d;border-radius:3px}
+.specimen small{display:block;font-size:.77rem;padding-bottom:10px}
+.map-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+.earth-map{position:relative;min-width:720px;background:url(land.svg) center/100% 100% no-repeat,linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/100% 20%,linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 0 0/8.333% 100%,#162a30}
+.earth-map svg{width:100%}
+.earth-map button{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;background:none;border:none;padding:0}
+.earth-map span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--floor);border:1px solid var(--sand);color:var(--sand);font:bold 13px var(--mono)}
+.destinations{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:14px 0}
+.destinations button{background:none;color:var(--ink);border:1px solid var(--line);min-height:44px;border-radius:4px;font-size:.88rem}
+.destinations span{font:12px var(--mono);opacity:.8}
+.earth-map button:is(:hover,[aria-pressed=true]) span,.destinations button:is(:hover,[aria-pressed=true]){background:var(--sand);color:var(--floor)}
+.place{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,44px);align-items:center;padding:18px;background:var(--panel);margin-bottom:20px;border-radius:6px}
+.place strong{color:var(--sand)}
+.place h3{font-size:1.65rem;margin:.3em 0}
+.place img{aspect-ratio:1.65}
+@media(max-width:920px){.destinations{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){.place{grid-template-columns:1fr}.map-scroll:before{content:"左右滑动浏览地图";position:sticky;left:12px;color:var(--mute);font-size:.75rem}}
+@media(max-width:470px){.destinations{grid-template-columns:repeat(2,1fr)}}

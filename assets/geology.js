@@ -40,17 +40,27 @@ document.querySelector('#canyon-control').hidden = false;
 
 const filterButtons = [...document.querySelectorAll('[data-filter]')];
 const specimens = [...document.querySelectorAll('.specimen')];
+const search = document.querySelector('#rock-search');
+function filterAtlas() {
+  const family = filterButtons.find(button => button.getAttribute('aria-pressed') === 'true').dataset.filter;
+  const terms = search.value.trim().toLowerCase().split(/\s+/);
+  let total = 0;
+  for (const item of specimens) {
+    const text = item.querySelector('.specimen-text').textContent.toLowerCase();
+    item.hidden = (family !== 'all' && item.dataset.family !== family) ||
+      !terms.every(term => text.includes(term));
+    if (!item.hidden) total++;
+  }
+  document.querySelector('#rock-count').textContent = total ? `显示 ${total} 张图鉴卡` : '没有匹配的岩石，请换个关键词或类别';
+}
 for (const button of filterButtons) {
   button.addEventListener('click', () => {
-    let total = 0;
     for (const option of filterButtons) option.setAttribute('aria-pressed', String(option === button));
-    for (const item of specimens) {
-      item.hidden = button.dataset.filter !== 'all' && item.dataset.family !== button.dataset.filter;
-      if (!item.hidden) total++;
-    }
-    document.querySelector('#rock-count').textContent = `显示 ${total} 张图鉴卡`;
+    filterAtlas();
   });
 }
+search.addEventListener('input', filterAtlas);
+filterAtlas();
 document.querySelector('#atlas-controls').hidden = false;
 
 const dialog = document.querySelector('#specimen-dialog');
@@ -117,3 +127,19 @@ test.addEventListener('reset', () => {
   submit.textContent = '提交答案';
   test.querySelector('input').focus();
 });
+
+const siteButtons = document.querySelectorAll('#world [data-site]');
+const places = document.querySelectorAll('#world .place');
+function selectPlace(index) {
+  siteButtons.forEach(button => {
+    button.setAttribute('aria-pressed', String(Number(button.dataset.site) === index));
+  });
+  places.forEach((place, i) => place.hidden = i !== index);
+}
+siteButtons.forEach(button => button.addEventListener('click', () => {
+  const index = Number(button.dataset.site);
+  selectPlace(index);
+  places[index].scrollIntoView({block:'nearest'});
+}));
+selectPlace(0);
+document.querySelector('.world-tools').hidden = false;
