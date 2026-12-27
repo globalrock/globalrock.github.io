@@ -200,3 +200,25 @@ nav{gap:clamp(10px,1.7vw,26px)}
 @media(max-width:920px){.destinations{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:720px){.place{grid-template-columns:1fr}.map-scroll:before{content:"左右滑动浏览地图";position:sticky;left:12px;color:var(--mute);font-size:.75rem}}
 @media(max-width:470px){.destinations{grid-template-columns:repeat(2,1fr)}}
+
+.head-inner nav{width:100%;order:3;display:grid;grid-template-columns:repeat(12,1fr);gap:0}
+.head-inner nav a{justify-content:center}
+@media(max-width:1050px){.head-inner nav{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:590px){.head-inner nav{grid-template-columns:repeat(3,1fr)}}
+#catalog img{object-fit:contain;background:var(--floor)}
+#catalog small{overflow-wrap:anywhere}
+.benches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
+.benches article{background:var(--panel);padding:20px;border-top:3px solid var(--sand);min-width:0}
+.benches h3{margin-top:0}
+.benches button,.benches select{font:inherit;min-height:46px;border:1px solid var(--line);padding:8px 14px;margin:5px 0;cursor:pointer}
+.benches button:not(.primary),.benches select{color:var(--ink);background:var(--floor)}
+.benches select,.benches progress{width:100%;accent-color:var(--sand)}
+.benches select:focus-visible{outline:2px solid var(--river)}
+.benches p:last-child{color:var(--mute);font-size:.88rem}
+.rank{height:9px;background:var(--river);margin-bottom:16px;transition:width .35s}
+#left:focus,.rank:first-of-type{border-color:var(--sand)}
+.rank:first-of-type{background:var(--sand)}
+#glass{height:92px;position:relative;overflow:hidden;margin:10px 0;border-radius:6px;background:radial-gradient(ellipse 50% 65% at 50% 105%,#95836e 98%,transparent),var(--floor)}
+#glass i{position:absolute;bottom:20%;border:2px solid var(--river);width:10px;height:10px;border-radius:50%;animation:fizz 1s ease-out 3 both}
+@keyframes fizz{from{opacity:0}20%{opacity:1}to{transform:translateY(-72px) scale(1.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){#glass i{animation:none;bottom:50%}.rank{transition:none}}
