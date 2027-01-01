@@ -293,3 +293,11 @@ nav{gap:clamp(10px,1.7vw,26px)}
   .hero-stats .wrap{width:calc(100% - 24px)}
 }
 section[id]{scroll-margin-top:66px}
+
+.hero-photo-uluru{object-position:center 58%}
+@media(max-width:760px){.hero-photo-uluru{object-position:58% 46%}}
+
+@media(max-width:760px){
+  .hero:has(.hero-photo-uluru)::after{background:linear-gradient(0deg,rgba(9,15,16,.9) 0%,rgba(9,15,16,.48) 50%,rgba(9,15,16,.12) 100%),linear-gradient(90deg,rgba(9,15,16,.5),rgba(9,15,16,.04))}
+  .hero-photo-uluru{object-position:50% 42%}
+}
