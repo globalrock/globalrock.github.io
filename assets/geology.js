@@ -261,93 +261,57 @@ document.querySelector('.world-tools').hidden = false;
     f.querySelector('.rank').style.width = ranks[j]*10+'%';
     document.querySelector(i ? '.marker-b' : '.marker-a').style.left = ((ranks[j]-1)/9*100)+'%';
   }
-  function compare(animate) {
+  function compare() {
     const [a,b] = sides.map(s => s.selectedIndex);
     sides.forEach((_,i) => paintFighter(i));
-    fighters.forEach(f => f.classList.remove('winner','scratched','lunge-a','lunge-b','shake'));
+    fighters.forEach(f => f.classList.remove('winner'));
     const tie = ranks[a] === ranks[b];
     const [high,low] = ranks[a] > ranks[b] ? [a,b] : [b,a];
-    const winSide = ranks[a] > ranks[b] ? 0 : 1;
-    if (!tie) {
-      fighters[winSide].classList.add('winner');
-      fighters[1-winSide].classList.add('scratched');
-      if (animate) {
-        void fighters[winSide].offsetWidth;
-        fighters[winSide].classList.add(winSide ? 'lunge-b' : 'lunge-a');
-        fighters[1-winSide].classList.add('shake');
-      }
-    } else if (animate) {
-      fighters.forEach(f => { void f.offsetWidth; f.classList.add('shake'); });
-    }
+    if (!tie) fighters[ranks[a] > ranks[b] ? 0 : 1].classList.add('winner');
     el('winner').textContent = tie
-      ? L('平局！同级难分胜负，可能互留浅痕。','A tie! Same hardness, so neither clearly wins — they may leave faint marks on each other.')
-      : EN ? names[high]+' wins! It can usually scratch '+names[low].toLowerCase()+'; the other way around is much harder.'
-      : names[high]+'胜出！通常能划伤'+names[low]+'，反过来就难了。';
+      ? L('平局：两者都是 '+ranks[a]+' 级，谁也划不动谁，可能互留浅痕。',
+          'A tie: both are hardness '+ranks[a]+', so neither can scratch the other — they may leave faint marks.')
+      : EN ? names[high]+' ('+ranks[high]+') is harder than '+names[low].toLowerCase()+' ('+ranks[low]+'), so '+names[high].toLowerCase()+' can scratch it — not the other way around.'
+      : names[high]+' '+ranks[high]+' 级，比'+names[low]+' '+ranks[low]+' 级硬，所以'+names[high]+'能划伤'+names[low]+'，反过来不行。';
   }
   sides.forEach((select,i) => {
     names.forEach((name,j) => select.add(new Option(name+' · '+ranks[j],ranks[j])));
     select.selectedIndex = i ? 12 : 6;
-    select.onchange = () => compare(true);
+    select.onchange = compare;
   });
-  el('duel-btn').onclick = () => compare(true);
-  compare(false);
-  new IntersectionObserver((entries,obs) => {
-    if (entries.some(e => e.isIntersecting)) { compare(true); obs.disconnect(); }
-  }, {threshold:.35}).observe(el('duel-btn'));
+  compare();
 
-  /* ---- Acid-drop test ---- */
-  const acidRocks = [
-    {img:'rock-3.jpg', bubbles:46, fizz:100, verdict:L('剧烈冒泡！','Strong fizz!'), label:L('剧烈','Strong'),
-     text:L('剧烈起泡！方解石与酸反应，释放二氧化碳。','Strong fizzing! Calcite reacts with the acid and releases carbon dioxide.')},
-    {img:'rock-15.webp', bubbles:7, fizz:22, verdict:L('只有一点点泡','Just a few bubbles'), label:L('微弱','Weak'),
-     text:L('微弱或难以察觉。白云石在冷稀酸中反应慢，粉末更明显。','Weak or barely noticeable. Dolomite reacts slowly in cold, dilute acid; powdered dolomite reacts more clearly.')},
-    {img:'rock-0.jpg', bubbles:0, fizz:0, verdict:L('✕ 没反应','✕ No reaction'), label:L('无气泡','No bubbles'),
-     text:L('基本无气泡。石英和长石遇冷稀酸不放出二氧化碳。','Basically no bubbles. Quartz and feldspar do not release carbon dioxide in cold, dilute acid.')},
-    {img:'rock-19.webp', bubbles:0, fizz:0, verdict:L('✕ 没反应','✕ No reaction'), label:L('无气泡','No bubbles'),
-     text:L('基本无气泡。主要成分石英不属于碳酸盐。','Basically no bubbles. Quartz, the main ingredient, is not a carbonate.')},
+  /* ---- Acid-drop test: pick a rock, see the real result ---- */
+  const acidResults = [
+    L('石灰岩 → 剧烈冒泡。上面的真实特写就是它：酸和碳酸钙反应，放出二氧化碳气泡。',
+      'Limestone → strong fizzing. That is exactly the real close-up above: acid reacts with calcium carbonate and releases carbon dioxide bubbles.'),
+    L('白云岩 → 几乎不冒泡。冷稀酸对它反应很慢，把岩石磨成粉才看得到一点点泡。',
+      'Dolostone → barely fizzes. Cold, dilute acid reacts with it very slowly; you only see a few bubbles on powdered rock.'),
+    L('花岗岩 → 没反应。石英和长石不含碳酸盐，酸滴上去只是把表面打湿。',
+      'Granite → no reaction. Quartz and feldspar contain no carbonate, so the drop just wets the surface.'),
+    L('石英岩 → 没反应。它几乎全是石英，和视频里的燧石一样，酸滴上去毫无动静。',
+      'Quartzite → no reaction. It is almost pure quartz, like the chert in the video — the acid does nothing.'),
   ];
-  let acidIndex = 0;
-  const glass = el('glass');
-  function resetAcid() {
-    glass.replaceChildren();
-    el('acid-verdict').className = '';
-    el('fizz-fill').style.width = '0';
-    el('fizz-label').textContent = L('还没滴','No drop yet');
-  }
-  document.querySelectorAll('[data-acid]').forEach(btn => btn.onclick = () => {
-    acidIndex = Number(btn.dataset.acid);
+  function showAcid(index) {
     document.querySelectorAll('[data-acid]').forEach(b =>
-      b.setAttribute('aria-pressed', String(b === btn)));
-    el('acid-img').src = ASSET + acidRocks[acidIndex].img;
-    resetAcid();
-    el('reaction').textContent = L('换好标本了，再滴一次试试。','New sample in place — add another drop and see.');
+      b.setAttribute('aria-pressed', String(Number(b.dataset.acid) === index)));
+    el('reaction').textContent = acidResults[index];
+  }
+  document.querySelectorAll('[data-acid]').forEach(btn =>
+    btn.onclick = () => showAcid(Number(btn.dataset.acid)));
+  showAcid(0);
+
+  /* ---- Real experiment videos: click to load ---- */
+  document.querySelectorAll('.video-card').forEach(card => {
+    card.querySelector('.video-play').onclick = () => {
+      const frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + card.dataset.video +
+        '?autoplay=1&rel=0' + (card.dataset.start ? '&start=' + card.dataset.start : '');
+      frame.title = L('真实实验视频','Real experiment video');
+      frame.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture';
+      frame.allowFullscreen = true;
+      card.classList.add('playing');
+      card.replaceChildren(frame);
+    };
   });
-  el('drop').onclick = () => {
-    const rock = acidRocks[acidIndex];
-    resetAcid();
-    const drop = el('droplet');
-    drop.classList.remove('fall'); void drop.offsetWidth; drop.classList.add('fall');
-    setTimeout(() => {
-      if (rock.bubbles) {
-        const foam = document.createElement('span');
-        foam.className = 'foam on';
-        glass.append(foam);
-      }
-      for (let k = 0; k < rock.bubbles; k++) {
-        const bubble = document.createElement('i');
-        const size = 5 + Math.random()*13;
-        bubble.style.width = bubble.style.height = size+'px';
-        bubble.style.left = (24 + Math.random()*52)+'%';
-        bubble.style.animationDelay = (Math.random()*1.5)+'s';
-        bubble.style.animationDuration = (1.5 + Math.random()*1.3)+'s';
-        glass.append(bubble);
-      }
-      el('fizz-fill').style.width = rock.fizz+'%';
-      el('fizz-label').textContent = rock.label;
-      const verdict = el('acid-verdict');
-      verdict.textContent = rock.verdict;
-      verdict.className = 'show';
-      el('reaction').textContent = rock.text;
-    }, 520);
-  };
 })();
