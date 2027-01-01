@@ -16,8 +16,8 @@
 <meta property="og:image" content="https://globalrock.github.io/assets/geo-uluru.webp">
 <meta property="og:image:alt" content="Uluru's red-brown rock mass">
 <title>Earth in Cross Section | A Field Guide to Rocks and Minerals</title>
-<link rel="stylesheet" href="../assets/geology.css?v=20270101en1">
-<script src="../assets/geology.js?v=20270101en1" defer></script>
+<link rel="stylesheet" href="../assets/geology.css?v=20270101lab1">
+<script src="../assets/geology.js?v=20270101lab1" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you tell granite from marble?", "acceptedAnswer": {"@type": "Answer", "text": "Granite usually shows clear gray quartz, pale feldspar, and dark mica interwoven. Marble is mostly recrystallized calcite or dolomite and often breaks with a sugary texture. Going by pattern alone is a good way to get it wrong."}}, {"@type": "Question", "name": "How do you recognize limestone?", "acceptedAnswer": {"@type": "Answer", "text": "Start by looking for shell fragments or a fine gray matrix. Calcite-rich limestone usually fizzes clearly in cold, dilute hydrochloric acid — but marble can fizz too, so check the sedimentary structure as well."}}, {"@type": "Question", "name": "What is Mohs hardness?", "acceptedAnswer": {"@type": "Answer", "text": "It ranks minerals by whether they can scratch each other, from talc at 1 to diamond at 10. The steps aren't equal, and hardness doesn't tell you how well something survives a drop."}}, {"@type": "Question", "name": "Why does pumice float?", "acceptedAnswer": {"@type": "Answer", "text": "Magma cooled so fast that gas bubbles got trapped in the rock. With enough air-filled pores, the rock's average density drops below water's. Once water seeps into connected pores, some pumice sinks."}}, {"@type": "Question", "name": "What rock are Sydney's sea cliffs made of?", "acceptedAnswer": {"@type": "Answer", "text": "Around Sydney Harbour's North Head it's mostly Triassic Hawkesbury Sandstone — sand laid down by ancient rivers and later cemented into rock, with waves carving steep cliffs along its cracks. Other stretches of coast can be different rock."}}, {"@type": "Question", "name": "What should you watch out for when collecting rocks?", "acceptedAnswer": {"@type": "Answer", "text": "Check local collecting rules and land permissions first. In protected areas, stick to photos. Stay away from cliff bases and rockfall zones, watch the tide, and don't hammer outcrops or drip acid on them."}}]}</script>
 </head>
 <body>
@@ -145,21 +145,57 @@
 <p>Hardness is resistance to scratching, and the steps aren't evenly spaced. Ordinary glass is about 5.5: quartz can scratch it, calcite usually can't. Only test samples you're allowed to experiment on, and wipe the powder away before checking for a groove.</p></div></section>
 <section id="lab" class="hall wrap">
 <p class="eyebrow">Hands-On Lab</p><h2>Start with one clue</h2>
+<p class="lab-intro">Three little experiments to try with your own hands: read the clues to ID a rock, let minerals scratch each other, and drop acid on a rock to see if it fizzes.</p>
 <div class="benches">
-<article><h3>Rock ID wizard</h3>
+<article class="bench">
+<h3>Rock ID wizard</h3>
+<figure class="lab-stage">
+<img id="clue-img" src="../assets/rock-13.webp" alt="">
+<figcaption><span id="clue-badge">Clue 1 / 5</span><span id="clue-cap">Like this · Layering in shale</span></figcaption>
+</figure>
 <progress id="steps" max="5" aria-label="Progress"></progress>
 <p id="prompt" tabindex="-1" aria-live="polite"></p>
-<div id="answers"><button>Yes</button> <button>No</button></div>
+<div id="answers"><button class="answer-yes">✓ Yes</button> <button class="answer-no">✕ No</button></div>
+<ol id="trail" aria-label="Clues confirmed so far"></ol>
 <button class="primary" hidden id="locate">See it in the guide</button> <button id="restart">Start over</button>
 <p>Just look at a surface that's already broken. This simplified wizard only gives you a likely candidate — tricky samples need their origin and composition checked too.</p></article>
-<article><h3>Mohs hardness face-off</h3>
-<label>Contender A<select id="left"></select></label><div class="rank"></div>
-<label>Contender B<select id="right"></select></label><div class="rank"></div>
-<p id="winner" role="status"></p><p>Bar length shows the hardness rank. Fingernail, copper coin, and steel knife are approximations — alloys and heat treatment change the result. It only counts as a scratch if a groove is still there after you wipe the powder off.</p></article>
-<article><h3>Acid-drop test (simulated)</h3>
-<select id="acid" aria-label="Choose a rock"><option>Limestone</option><option>Dolostone</option><option>Granite</option><option>Quartzite</option></select>
-<div id="glass" aria-hidden="true"></div>
+<article class="bench">
+<h3>Mohs hardness face-off</h3>
+<div class="duel" aria-hidden="true">
+<div class="fighter" id="fighter-a">
+<div class="fighter-photo"><img alt=""><span class="fighter-initial"></span><i class="scratch"></i><b class="win-ribbon">WINNER</b></div>
+<strong class="fighter-name"></strong><span class="fighter-rank"></span>
+<div class="rank-track"><div class="rank"></div></div>
+</div>
+<div class="vs">VS</div>
+<div class="fighter" id="fighter-b">
+<div class="fighter-photo"><img alt=""><span class="fighter-initial"></span><i class="scratch"></i><b class="win-ribbon">WINNER</b></div>
+<strong class="fighter-name"></strong><span class="fighter-rank"></span>
+<div class="rank-track"><div class="rank"></div></div>
+</div>
+</div>
+<div class="duel-selects">
+<label>Contender A<select id="left"></select></label>
+<label>Contender B<select id="right"></select></label>
+</div>
+<button id="duel-btn" class="primary">Scratch test — who leaves a mark?</button>
+<p id="winner" role="status"></p>
+<div class="mohs-scale" aria-hidden="true"><span class="scale-marker marker-a">A</span><span class="scale-marker marker-b">B</span><div class="scale-ticks"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></div></div>
+<p>Fingernail, copper coin, and steel knife are approximations — alloys and heat treatment change the result. It only counts as a scratch if a groove is still there after you wipe the powder off.</p></article>
+<article class="bench">
+<h3>Acid-drop test (simulated)</h3>
+<div class="acid-rocks" role="group" aria-label="Choose a rock">
+<button data-acid="0" aria-pressed="true">Limestone</button><button data-acid="1" aria-pressed="false">Dolostone</button><button data-acid="2" aria-pressed="false">Granite</button><button data-acid="3" aria-pressed="false">Quartzite</button>
+</div>
+<div class="acid-stage" aria-hidden="true">
+<img id="acid-img" src="../assets/rock-3.jpg" alt="">
+<svg class="dropper" viewBox="0 0 40 90" aria-hidden="true"><rect x="14" y="0" width="12" height="16" rx="6" fill="#8fdbf2"/><path d="M16 16h8l3 34-7 26-7-26z" fill="#d9f3fb" opacity=".85"/><path d="M17 34h6l1.6 16-4.6 17-4.6-17z" fill="#8fdbf2"/></svg>
+<span id="droplet"></span>
+<div id="glass"></div>
+<span id="acid-verdict"></span>
+</div>
 <button id="drop" class="primary">Add a drop of dilute hydrochloric acid</button>
+<div class="fizz-meter"><span>Fizz level</span><div class="fizz-track"><div id="fizz-fill"></div></div><b id="fizz-label">No drop yet</b></div>
 <p id="reaction" role="status">Watch what happens when cold, dilute acid hits a fresh rock surface.</p>
 <p>Simulation only. Acid is corrosive — don't go dripping it on rocks in the field. Protect the outcrop.</p></article>
 </div></section>
