@@ -315,3 +315,96 @@ html[lang^="en"] .brand{font-size:.98rem;white-space:nowrap}
   html[lang^="en"] .intro h1{font-size:clamp(2.45rem,11.5vw,3.2rem)}
   .lang-switch{min-height:34px;padding:0 10px;font-size:.82rem}
 }
+
+/* ===== 2027-01-01 互动实验室重新设计 ===== */
+.lab-intro{max-width:46em;color:var(--mute);margin:-8px 0 22px}
+.benches{align-items:stretch}
+.bench{display:flex;flex-direction:column}
+.bench h3{font-size:1.28rem;margin-bottom:14px}
+.lab-stage{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--floor)}
+.lab-stage img{width:100%;height:190px;object-fit:cover;transition:opacity .25s}
+.lab-stage figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;align-items:center;padding:22px 12px 10px;background:linear-gradient(0deg,rgba(10,16,17,.88),transparent);font-size:.84rem}
+#clue-badge{background:var(--sand);color:var(--floor);font-weight:800;border-radius:999px;padding:2px 10px;white-space:nowrap}
+#clue-cap{color:#fff8ec}
+.bench progress{width:100%;height:8px;margin:14px 0 10px;accent-color:var(--sand)}
+#prompt{font-size:1.06rem;font-weight:650;min-height:3.2em}
+#answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 4px}
+#answers button{min-height:56px;font-size:1.08rem;font-weight:800;border-radius:8px}
+#answers .answer-yes{background:#2e5d4b;border-color:#4c9a7d;color:#eafff3}
+#answers .answer-yes:hover{background:#38755c}
+#answers .answer-no{background:#5d3436;border-color:#a35a5e;color:#ffecec}
+#answers .answer-no:hover{background:#744044}
+#trail{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:10px 0 4px;min-height:30px}
+#trail li{font-size:.8rem;border-radius:999px;padding:3px 10px;border:1px solid var(--line);color:var(--mute)}
+#trail li.yes{border-color:#4c9a7d;color:#b9f0d4;background:rgba(46,93,75,.35)}
+#trail li.no{border-color:#a35a5e;color:#ffc9c9;background:rgba(93,52,54,.35)}
+.bench .primary{border-radius:8px;justify-content:center}
+#restart{border-radius:8px}
+.duel{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:start}
+.fighter{text-align:center;min-width:0}
+.fighter-photo{position:relative;height:132px;border-radius:8px;overflow:hidden;border:2px solid var(--line);background:linear-gradient(150deg,#3a4a4a,#1d2626)}
+.fighter-photo img{width:100%;height:100%;object-fit:cover}
+.fighter-photo.no-photo img{display:none}
+.fighter-initial{display:none;position:absolute;inset:0;place-items:center;font:700 3.4rem Georgia,serif;color:var(--sand)}
+.fighter-photo.no-photo .fighter-initial{display:grid}
+.fighter.winner .fighter-photo{border-color:var(--sand);box-shadow:0 0 0 3px rgba(237,195,152,.35),0 12px 28px rgba(0,0,0,.4)}
+.win-ribbon{display:none;position:absolute;top:8px;left:-30px;transform:rotate(-32deg);background:var(--sand);color:var(--floor);font-size:.72rem;font-weight:900;letter-spacing:.08em;padding:3px 34px}
+.fighter.winner .win-ribbon{display:block}
+.scratch{position:absolute;left:6%;top:58%;width:88%;height:5px;border-radius:3px;background:linear-gradient(90deg,transparent,#fff8ec 18%,#fff8ec 82%,transparent);box-shadow:0 2px 0 rgba(0,0,0,.55);transform:rotate(-16deg) scaleX(0);transform-origin:left center;opacity:0}
+.fighter.scratched .scratch{opacity:1;transform:rotate(-16deg) scaleX(1);transition:transform .45s ease-out .18s,opacity .1s}
+.fighter.lunge-a{animation:lunge-a .55s ease-in-out}
+.fighter.lunge-b{animation:lunge-b .55s ease-in-out}
+.fighter.shake{animation:shake .45s ease-in-out .2s}
+@keyframes lunge-a{35%{transform:translateX(16px) rotate(2deg)}}
+@keyframes lunge-b{35%{transform:translateX(-16px) rotate(-2deg)}}
+@keyframes shake{20%{transform:translateX(-4px)}45%{transform:translateX(4px)}70%{transform:translateX(-3px)}}
+.vs{align-self:center;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--sand);color:var(--floor);font-weight:900;font-size:.85rem;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.fighter-name{display:block;margin-top:9px;font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fighter-rank{display:block;color:var(--sand);font:800 1.5rem/1.15 Georgia,serif}
+.rank-track{height:9px;border-radius:5px;background:rgba(255,248,236,.14);overflow:hidden;margin-top:5px}
+.rank-track .rank{height:100%;margin:0;border-radius:5px}
+#fighter-a .rank{background:var(--sand)}
+#fighter-b .rank{background:var(--river)}
+.duel-selects{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.duel-selects label{font-size:.86rem;color:var(--mute)}
+.duel-selects select{width:100%;margin-top:4px;border-radius:8px}
+#duel-btn{width:100%;margin-top:12px;min-height:52px;font-size:1.02rem}
+#winner{font-weight:750;min-height:3.1em;margin-top:12px}
+.mohs-scale{position:relative;margin:16px 4px 4px;padding-top:20px}
+.scale-ticks{display:flex;justify-content:space-between;border-top:2px solid var(--line);padding-top:5px;color:var(--mute);font-size:.72rem}
+.scale-marker{position:absolute;top:0;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.68rem;font-weight:900;color:var(--floor);transition:left .4s}
+.marker-a{background:var(--sand)}
+.marker-b{background:var(--river)}
+.acid-rocks{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}
+.acid-rocks button{min-height:48px;border-radius:8px;font-weight:750;padding:6px 2px}
+.acid-rocks button[aria-pressed="true"]{background:var(--sand);color:var(--floor);border-color:var(--sand)}
+.acid-stage{position:relative;height:216px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--floor)}
+.acid-stage>img{width:100%;height:100%;object-fit:cover}
+.acid-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,17,.42),transparent 42%)}
+.dropper{position:absolute;z-index:3;top:-6px;left:50%;width:34px;transform:translateX(-50%);filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+#droplet{position:absolute;z-index:3;top:74px;left:50%;width:13px;height:17px;margin-left:-6.5px;border-radius:50% 50% 60% 60%/62% 62% 45% 45%;background:radial-gradient(circle at 35% 30%,#eafaff,#8fdbf2 70%);opacity:0}
+#droplet.fall{animation:drop-fall .55s ease-in both}
+@keyframes drop-fall{0%{opacity:0;transform:translateY(0) scale(.6)}18%{opacity:1}78%{opacity:1;transform:translateY(88px) scale(1)}100%{opacity:0;transform:translateY(96px) scale(1.7,.35)}}
+#glass{position:absolute;z-index:2;inset:auto 0 0 0;height:150px;margin:0;border-radius:0;background:none;overflow:visible;pointer-events:none}
+#glass i{position:absolute;bottom:26px;border:2px solid rgba(220,246,255,.95);background:rgba(180,230,250,.25);border-radius:50%;animation:fizz-rise 1.6s ease-out both}
+@keyframes fizz-rise{0%{opacity:0;transform:translateY(0) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translateY(-118px) scale(1.5)}}
+#glass .foam{position:absolute;left:16%;right:16%;bottom:18px;height:26px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.92),rgba(220,246,255,.25) 70%);opacity:0;transform:scale(.4)}
+#glass .foam.on{animation:foam-grow 1.2s ease-out both}
+@keyframes foam-grow{to{opacity:1;transform:scale(1)}}
+#acid-verdict{position:absolute;z-index:4;right:10px;bottom:10px;background:rgba(10,16,17,.82);border:1px solid var(--sand);color:#ffe2ba;border-radius:999px;padding:4px 12px;font-weight:850;font-size:.86rem;opacity:0;transform:scale(.7)}
+#acid-verdict.show{opacity:1;transform:scale(1);transition:all .3s cubic-bezier(.2,1.6,.4,1)}
+#drop{width:100%;margin-top:12px;min-height:52px;font-size:1.02rem}
+.fizz-meter{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:14px;font-size:.86rem;color:var(--mute)}
+.fizz-track{height:12px;border-radius:6px;background:rgba(255,248,236,.14);overflow:hidden}
+#fizz-fill{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#8fdbf2,#f4c88d,#ff9d5c);transition:width .9s ease-out}
+#fizz-label{color:var(--sand);white-space:nowrap}
+#reaction{font-weight:700;min-height:3.1em;margin-top:10px}
+@media(max-width:560px){
+  .acid-rocks{grid-template-columns:repeat(2,1fr)}
+  .fighter-photo{height:112px}
+}
+@media(prefers-reduced-motion:reduce){
+  .fighter.lunge-a,.fighter.lunge-b,.fighter.shake,#droplet.fall,#glass i,#glass .foam.on{animation:none}
+  #glass i{opacity:.9}
+}
+#prompt:focus{outline:none}

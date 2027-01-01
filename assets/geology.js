@@ -164,38 +164,61 @@ document.querySelector('.world-tools').hidden = false;
 
 ;(() => {
   const el = id => document.getElementById(id);
-  const clues = EN ? ['Does it have sedimentary layering?','Is it full of tiny holes and surprisingly light?','Can you see interlocking crystals with the naked eye?','Does it have alternating light and dark mineral bands?','Does it split into thin sheets along parallel planes?'] : ['有沉积层理吗？','有密集气孔、拿起来很轻吗？','有肉眼可辨的交锁晶体吗？','有明暗相间的矿物条带吗？','有沿平行面劈成薄片的特征吗？'];
+  const ASSET = EN ? '../assets/' : 'assets/';
+  /* ---- Rock ID wizard ---- */
+  const clues = EN ? ['Does it have sedimentary layering?','Is it full of tiny holes and surprisingly light?','Can you see interlocking crystals with the naked eye?','Does it have alternating light and dark mineral bands?','Does it split into thin sheets along parallel planes?']
+    : ['有沉积层理吗？','有密集气孔、拿起来很轻吗？','有肉眼可辨的交锁晶体吗？','有明暗相间的矿物条带吗？','有沿平行面劈成薄片的特征吗？'];
+  const clueArt = [
+    ['rock-13.webp', L('比如这样 · 页岩的层理','Like this · Layering in shale')],
+    ['rock-9.webp', L('比如这样 · 浮石的气孔','Like this · Holes in pumice')],
+    ['rock-0.jpg', L('比如这样 · 花岗岩的晶粒','Like this · Crystals in granite')],
+    ['rock-5.jpg', L('比如这样 · 片麻岩的条带','Like this · Bands in gneiss')],
+    ['rock-4.jpg', L('比如这样 · 板岩的劈理','Like this · Cleavage in slate')],
+  ];
+  const trailLabels = EN ? ['Layers','Holes','Crystals','Bands','Splits'] : ['层理','气孔','晶体','条带','劈片'];
   const path = [];
+  function setStage(src, badge, cap) {
+    const img = el('clue-img');
+    img.style.opacity = 0;
+    const next = new Image();
+    next.onload = () => { img.src = src; img.style.opacity = 1; };
+    next.src = src;
+    el('clue-badge').textContent = badge;
+    el('clue-cap').textContent = cap;
+  }
   function advance() {
     const n = path.length;
     el('steps').value = n;
     el('answers').hidden = n === clues.length;
     el('locate').hidden = !el('answers').hidden;
+    el('trail').innerHTML = path.map((yes,i) =>
+      `<li class="${yes ? 'yes' : 'no'}">${yes ? '✓' : '✕'} ${trailLabels[i]}</li>`).join('');
     if (n < clues.length) {
       el('prompt').textContent = (n+1) + ' / 5 · ' + clues[n];
+      setStage(ASSET + clueArt[n][0], L('线索 ','Clue ') + (n+1) + ' / 5', clueArt[n][1]);
       return;
     }
     const [layers, holes, crystals, bands, splits] = path;
     const R = EN ? {
-      pumice:['Pumice','Lots of holes and a light feel fit magma that degassed and cooled fast'],
-      gneiss:['Gneiss','Light and dark mineral bands with clear grains fit high-grade metamorphism'],
-      schist:['Schist','Visible grains plus foliation — now look for aligned mica'],
-      shale:['Shale','Clear layering that splits along the layers — check whether the grains are mud-fine'],
-      slate:['Slate','Grains are hard to pick out, but the slaty cleavage is well developed'],
-      granite:['Granite','Interlocking grains with no obvious foliation — double-check the quartz and feldspar'],
-      sandstone:['Sandstone','Layered or banded, with no clear interlocking crystals — check for a sandy feel'],
-      basalt:['Basalt','Dense, fine-grained, and unlayered; a dark color supports this, while a pale rock points more to rhyolite'],
+      pumice:['Pumice','rock-9.webp','Lots of holes and a light feel fit magma that degassed and cooled fast'],
+      gneiss:['Gneiss','rock-5.jpg','Light and dark mineral bands with clear grains fit high-grade metamorphism'],
+      schist:['Schist','rock-21.webp','Visible grains plus foliation — now look for aligned mica'],
+      shale:['Shale','rock-13.webp','Clear layering that splits along the layers — check whether the grains are mud-fine'],
+      slate:['Slate','rock-4.jpg','Grains are hard to pick out, but the slaty cleavage is well developed'],
+      granite:['Granite','rock-0.jpg','Interlocking grains with no obvious foliation — double-check the quartz and feldspar'],
+      sandstone:['Sandstone','rock-2.jpg','Layered or banded, with no clear interlocking crystals — check for a sandy feel'],
+      basalt:['Basalt','rock-1.jpg','Dense, fine-grained, and unlayered; a dark color supports this, while a pale rock points more to rhyolite'],
     } : {
-      pumice:['浮石','大量气孔与轻盈手感符合岩浆迅速脱气冷却的特征'],
-      gneiss:['片麻岩','深浅矿物分带，晶粒清晰，符合高程度变质特征'],
-      schist:['片岩','可见晶粒和片理并存，再找找定向排列的云母'],
-      shale:['页岩','层理明显且容易顺层分片，再看颗粒是否细如泥'],
-      slate:['板岩','晶粒难辨，却有发育的板状劈理'],
-      granite:['花岗岩','晶粒交锁且无明显片理，再核对石英与长石'],
-      sandstone:['砂岩','有层状或带状构造，未见明显交锁晶体，再确认是否有砂粒感'],
-      basalt:['玄武岩','致密细粒、无层理，若颜色深更支持此判断，浅色则需考虑流纹岩'],
+      pumice:['浮石','rock-9.webp','大量气孔与轻盈手感符合岩浆迅速脱气冷却的特征'],
+      gneiss:['片麻岩','rock-5.jpg','深浅矿物分带，晶粒清晰，符合高程度变质特征'],
+      schist:['片岩','rock-21.webp','可见晶粒和片理并存，再找找定向排列的云母'],
+      shale:['页岩','rock-13.webp','层理明显且容易顺层分片，再看颗粒是否细如泥'],
+      slate:['板岩','rock-4.jpg','晶粒难辨，却有发育的板状劈理'],
+      granite:['花岗岩','rock-0.jpg','晶粒交锁且无明显片理，再核对石英与长石'],
+      sandstone:['砂岩','rock-2.jpg','有层状或带状构造，未见明显交锁晶体，再确认是否有砂粒感'],
+      basalt:['玄武岩','rock-1.jpg','致密细粒、无层理，若颜色深更支持此判断，浅色则需考虑流纹岩'],
     };
-    const [name, reason] = holes ? R.pumice
+    const [name, photo, reason] = holes ? R.pumice
       : bands && crystals ? R.gneiss
       : splits && crystals ? R.schist
       : splits && layers ? R.shale
@@ -204,6 +227,7 @@ document.querySelector('.world-tools').hidden = false;
       : layers || bands ? R.sandstone
       : R.basalt;
     el('prompt').textContent = EN ? 'First guess · '+name+'. '+reason+'.' : '初判 · '+name+'。'+reason+'。';
+    setStage(ASSET + photo, L('初判','First guess'), name);
     el('locate').onclick = () => {
       search.value = name;
       filterButtons[0].click();
@@ -219,36 +243,111 @@ document.querySelector('.world-tools').hidden = false;
   el('restart').onclick = () => { path.length = 0; advance(); el('prompt').focus(); };
   advance();
 
-  const names = EN ? ['Talc','Gypsum','Calcite','Fluorite','Apatite','Orthoclase','Quartz','Topaz','Corundum','Diamond','Fingernail','Copper coin','Steel knife'] : '滑石 石膏 方解石 萤石 磷灰石 正长石 石英 黄玉 刚玉 金刚石 指甲 铜币 钢刀'.split(' ');
+  /* ---- Mohs hardness face-off ---- */
+  const names = EN ? ['Talc','Gypsum','Calcite','Fluorite','Apatite','Orthoclase','Quartz','Topaz','Corundum','Diamond','Fingernail','Copper coin','Steel knife']
+    : '滑石 石膏 方解石 萤石 磷灰石 正长石 石英 黄玉 刚玉 金刚石 指甲 铜币 钢刀'.split(' ');
   const ranks = [1,2,3,4,5,6,7,8,9,10,2.5,3,5.5];
+  const photos = [null,'mineral-gypsum.webp','mineral-calcite.webp','mineral-fluorite.webp',null,'mineral-feldspar.webp','mineral-quartz.webp',null,null,null,null,null,null];
   const sides = [el('left'),el('right')];
-  function compare() {
-    const [a,b] = sides.map((select,i) => {
-      document.querySelectorAll('.rank')[i].style.width = select.value*10+'%';
-      return select.selectedIndex;
-    });
+  const fighters = [el('fighter-a'),el('fighter-b')];
+  function paintFighter(i) {
+    const j = sides[i].selectedIndex, f = fighters[i];
+    const photo = f.querySelector('.fighter-photo'), img = photo.querySelector('img');
+    if (photos[j]) { photo.classList.remove('no-photo'); img.src = ASSET + photos[j]; }
+    else { photo.classList.add('no-photo'); img.removeAttribute('src'); }
+    photo.querySelector('.fighter-initial').textContent = EN ? names[j][0] : names[j][0];
+    f.querySelector('.fighter-name').textContent = names[j];
+    f.querySelector('.fighter-rank').textContent = ranks[j];
+    f.querySelector('.rank').style.width = ranks[j]*10+'%';
+    document.querySelector(i ? '.marker-b' : '.marker-a').style.left = ((ranks[j]-1)/9*100)+'%';
+  }
+  function compare(animate) {
+    const [a,b] = sides.map(s => s.selectedIndex);
+    sides.forEach((_,i) => paintFighter(i));
+    fighters.forEach(f => f.classList.remove('winner','scratched','lunge-a','lunge-b','shake'));
+    const tie = ranks[a] === ranks[b];
     const [high,low] = ranks[a] > ranks[b] ? [a,b] : [b,a];
-    el('winner').textContent = ranks[a] === ranks[b] ? L('平局！同级难分胜负，可能互留浅痕。','A tie! Same hardness, so neither clearly wins — they may leave faint marks on each other.')
+    const winSide = ranks[a] > ranks[b] ? 0 : 1;
+    if (!tie) {
+      fighters[winSide].classList.add('winner');
+      fighters[1-winSide].classList.add('scratched');
+      if (animate) {
+        void fighters[winSide].offsetWidth;
+        fighters[winSide].classList.add(winSide ? 'lunge-b' : 'lunge-a');
+        fighters[1-winSide].classList.add('shake');
+      }
+    } else if (animate) {
+      fighters.forEach(f => { void f.offsetWidth; f.classList.add('shake'); });
+    }
+    el('winner').textContent = tie
+      ? L('平局！同级难分胜负，可能互留浅痕。','A tie! Same hardness, so neither clearly wins — they may leave faint marks on each other.')
       : EN ? names[high]+' wins! It can usually scratch '+names[low].toLowerCase()+'; the other way around is much harder.'
       : names[high]+'胜出！通常能划伤'+names[low]+'，反过来就难了。';
   }
   sides.forEach((select,i) => {
     names.forEach((name,j) => select.add(new Option(name+' · '+ranks[j],ranks[j])));
     select.selectedIndex = i ? 12 : 6;
-    select.onchange = compare;
+    select.onchange = () => compare(true);
   });
-  compare();
+  el('duel-btn').onclick = () => compare(true);
+  compare(false);
+  new IntersectionObserver((entries,obs) => {
+    if (entries.some(e => e.isIntersecting)) { compare(true); obs.disconnect(); }
+  }, {threshold:.35}).observe(el('duel-btn'));
+
+  /* ---- Acid-drop test ---- */
+  const acidRocks = [
+    {img:'rock-3.jpg', bubbles:46, fizz:100, verdict:L('剧烈冒泡！','Strong fizz!'), label:L('剧烈','Strong'),
+     text:L('剧烈起泡！方解石与酸反应，释放二氧化碳。','Strong fizzing! Calcite reacts with the acid and releases carbon dioxide.')},
+    {img:'rock-15.webp', bubbles:7, fizz:22, verdict:L('只有一点点泡','Just a few bubbles'), label:L('微弱','Weak'),
+     text:L('微弱或难以察觉。白云石在冷稀酸中反应慢，粉末更明显。','Weak or barely noticeable. Dolomite reacts slowly in cold, dilute acid; powdered dolomite reacts more clearly.')},
+    {img:'rock-0.jpg', bubbles:0, fizz:0, verdict:L('✕ 没反应','✕ No reaction'), label:L('无气泡','No bubbles'),
+     text:L('基本无气泡。石英和长石遇冷稀酸不放出二氧化碳。','Basically no bubbles. Quartz and feldspar do not release carbon dioxide in cold, dilute acid.')},
+    {img:'rock-19.webp', bubbles:0, fizz:0, verdict:L('✕ 没反应','✕ No reaction'), label:L('无气泡','No bubbles'),
+     text:L('基本无气泡。主要成分石英不属于碳酸盐。','Basically no bubbles. Quartz, the main ingredient, is not a carbonate.')},
+  ];
+  let acidIndex = 0;
   const glass = el('glass');
-  el('acid').onchange = () => { glass.replaceChildren(); el('reaction').textContent=L('换好标本了，再滴一次试试。','New sample in place — add another drop and see.'); };
-  el('drop').onclick = () => {
-    const i = el('acid').selectedIndex;
+  function resetAcid() {
     glass.replaceChildren();
-    for(let k=0;k<[28,4,0,0][i];k++){
-      const bubble = document.createElement('i');
-      bubble.style.left = 20+Math.random()*60+'%';
-      bubble.style.animationDelay = Math.random()+'s';
-      glass.append(bubble);
-    }
-    el('reaction').textContent = (EN ? ['Strong fizzing! Calcite reacts with the acid and releases carbon dioxide.','Weak or barely noticeable. Dolomite reacts slowly in cold, dilute acid; powdered dolomite reacts more clearly.','Basically no bubbles. Quartz and feldspar do not release carbon dioxide in cold, dilute acid.','Basically no bubbles. Quartz, the main ingredient, is not a carbonate.'] : ['剧烈起泡！方解石与酸反应，释放二氧化碳。','微弱或难以察觉。白云石在冷稀酸中反应慢，粉末更明显。','基本无气泡。石英和长石遇冷稀酸不放出二氧化碳。','基本无气泡。主要成分石英不属于碳酸盐。'])[i];
+    el('acid-verdict').className = '';
+    el('fizz-fill').style.width = '0';
+    el('fizz-label').textContent = L('还没滴','No drop yet');
+  }
+  document.querySelectorAll('[data-acid]').forEach(btn => btn.onclick = () => {
+    acidIndex = Number(btn.dataset.acid);
+    document.querySelectorAll('[data-acid]').forEach(b =>
+      b.setAttribute('aria-pressed', String(b === btn)));
+    el('acid-img').src = ASSET + acidRocks[acidIndex].img;
+    resetAcid();
+    el('reaction').textContent = L('换好标本了，再滴一次试试。','New sample in place — add another drop and see.');
+  });
+  el('drop').onclick = () => {
+    const rock = acidRocks[acidIndex];
+    resetAcid();
+    const drop = el('droplet');
+    drop.classList.remove('fall'); void drop.offsetWidth; drop.classList.add('fall');
+    setTimeout(() => {
+      if (rock.bubbles) {
+        const foam = document.createElement('span');
+        foam.className = 'foam on';
+        glass.append(foam);
+      }
+      for (let k = 0; k < rock.bubbles; k++) {
+        const bubble = document.createElement('i');
+        const size = 5 + Math.random()*13;
+        bubble.style.width = bubble.style.height = size+'px';
+        bubble.style.left = (24 + Math.random()*52)+'%';
+        bubble.style.animationDelay = (Math.random()*1.5)+'s';
+        bubble.style.animationDuration = (1.5 + Math.random()*1.3)+'s';
+        glass.append(bubble);
+      }
+      el('fizz-fill').style.width = rock.fizz+'%';
+      el('fizz-label').textContent = rock.label;
+      const verdict = el('acid-verdict');
+      verdict.textContent = rock.verdict;
+      verdict.className = 'show';
+      el('reaction').textContent = rock.text;
+    }, 520);
   };
 })();
