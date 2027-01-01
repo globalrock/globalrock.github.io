@@ -301,3 +301,17 @@ section[id]{scroll-margin-top:66px}
   .hero:has(.hero-photo-uluru)::after{background:linear-gradient(0deg,rgba(9,15,16,.9) 0%,rgba(9,15,16,.48) 50%,rgba(9,15,16,.12) 100%),linear-gradient(90deg,rgba(9,15,16,.5),rgba(9,15,16,.04))}
   .hero-photo-uluru{object-position:50% 42%}
 }
+
+/* ===== 2027-01-01 中英文版 ===== */
+.lang-switch{display:inline-flex;align-items:center;min-height:38px;padding:0 13px;border:1px solid var(--sand);border-radius:999px;color:var(--sand);text-decoration:none;font-weight:750;font-size:.88rem;white-space:nowrap}
+.lang-switch:hover{background:var(--sand);color:var(--floor)}
+html[lang^="en"] body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html[lang^="en"] h1,html[lang^="en"] h2{font-family:Georgia,"Times New Roman",serif}
+html[lang^="en"] .intro h1{font-size:clamp(2.65rem,5.3vw,4.9rem);letter-spacing:-.015em}
+html[lang^="en"] .head-inner nav a{font-size:.84rem}
+html[lang^="en"] .brand{font-size:.98rem;white-space:nowrap}
+@media(max-width:760px){
+  html[lang^="en"] .brand{font-size:.86rem}
+  html[lang^="en"] .intro h1{font-size:clamp(2.45rem,11.5vw,3.2rem)}
+  .lang-switch{min-height:34px;padding:0 10px;font-size:.82rem}
+}

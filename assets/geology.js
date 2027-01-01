@@ -1,9 +1,11 @@
 'use strict';
+const EN = document.documentElement.lang.toLowerCase().startsWith('en');
+const L = (zh, en) => EN ? en : zh;
 
 const canyonPhases = [
-  {title:'河流在地表流过', desc:'河水沿低处流动，剖面上还看不到明显的峡谷。'},
-  {title:'河道下切，谷底变深', desc:'流水侵蚀河床，谷底降低，两侧的岩层逐渐露出。'},
-  {title:'继续下切，谷壁后退', desc:'谷壁受到侵蚀，可发生崩落并后退；不同岩层会形成不同坡形。'},
+  {title:L('河流在地表流过','The river flows across the surface'), desc:L('河水沿低处流动，剖面上还看不到明显的峡谷。','Water follows the low ground; there is no obvious canyon in the cross-section yet.')},
+  {title:L('河道下切，谷底变深','The channel cuts down'), desc:L('流水侵蚀河床，谷底降低，两侧的岩层逐渐露出。','Running water erodes the bed, the valley floor drops, and the rock layers on both sides gradually come into view.')},
+  {title:L('继续下切，谷壁后退','Downcutting continues, walls retreat'), desc:L('谷壁受到侵蚀，可发生崩落并后退；不同岩层会形成不同坡形。','The walls erode, collapse, and retreat; different rock layers weather into different slope shapes.')},
 ];
 const depth = document.querySelector('#depth');
 let currentPhase = 0;
@@ -26,9 +28,9 @@ function drawCanyon() {
     `M${315-half} ${bottom-3}Q320 ${bottom+1} ${325+half} ${bottom-3}`);
   const next = t >= .67 ? 2 : t >= .33 ? 1 : 0;
   const phase = canyonPhases[next];
-  depth.setAttribute('aria-valuetext', `阶段 ${next+1}：${phase.title}，相对进度 ${depth.value}%`);
+  depth.setAttribute('aria-valuetext', EN ? `Stage ${next+1}: ${phase.title}, progress ${depth.value}%` : `阶段 ${next+1}：${phase.title}，相对进度 ${depth.value}%`);
   if (next !== currentPhase) {
-    document.querySelector('#phase-number').textContent = `阶段 0${next+1} / 03`;
+    document.querySelector('#phase-number').textContent = EN ? `Stage 0${next+1} / 03` : `阶段 0${next+1} / 03`;
     document.querySelector('#phase-title').textContent = phase.title;
     document.querySelector('#phase-desc').textContent = phase.desc;
     currentPhase = next;
@@ -51,7 +53,7 @@ function filterAtlas() {
       !terms.every(term => text.includes(term));
     if (!item.hidden) total++;
   }
-  document.querySelector('#rock-count').textContent = total ? `显示 ${total} 张图鉴卡` : '没有匹配的岩石，请换个关键词或类别';
+  document.querySelector('#rock-count').textContent = total ? (EN ? `Showing ${total} rock card${total === 1 ? '' : 's'}` : `显示 ${total} 张图鉴卡`) : L('没有匹配的岩石，请换个关键词或类别','No matching rocks — try another keyword or family');
 }
 for (const button of filterButtons) {
   button.addEventListener('click', () => {
@@ -73,11 +75,11 @@ if (typeof dialog.showModal === 'function') {
     const image = media.querySelector('img');
     const trigger = document.createElement('button');
     trigger.type = 'button';
-    trigger.textContent = '放大';
-    trigger.setAttribute('aria-label', `查看${name}照片`);
+    trigger.textContent = L('放大','Enlarge');
+    trigger.setAttribute('aria-label', EN ? `View the ${name} photo` : `查看${name}照片`);
     trigger.addEventListener('click', () => {
       lastTrigger = trigger;
-      document.querySelector('#dialog-title').textContent = `${name} · 岩石照片`;
+      document.querySelector('#dialog-title').textContent = EN ? `${name} · Rock photo` : `${name} · 岩石照片`;
       dialogImage.setAttribute('src', image.getAttribute('src'));
       dialogImage.alt = image.alt;
       dialog.showModal();
@@ -87,7 +89,18 @@ if (typeof dialog.showModal === 'function') {
   dialog.addEventListener('close', () => lastTrigger?.focus());
 }
 
-const questions = [
+const questions = EN ? [
+  ['When quartz-rich sandstone becomes quartzite, what mainly happened?', ['It melted completely','It recrystallized in the solid state','It was deposited all over again'], 1, 'During metamorphism, the original quartz grains recrystallize into an interlocking mosaic.'],
+  ['A clear specimen has three sets of cleavage that do not meet at right angles, and a hardness of about 3. What is it most likely to be?', ['Calcite','Quartz','Muscovite'], 0, 'Calcite often breaks into rhombohedra. Quartz has no obvious cleavage, and muscovite has only one set of perfect cleavage.'],
+  ['In a stack of sedimentary layers that has not been flipped over, which layer was deposited first?', ['The top layer','The middle layer','The bottom layer'], 2, 'By the principle of superposition, later sediment buries the sediment that came before it.'],
+  ['What mainly formed the polygonal columns at Giant\'s Causeway?', ['Waves rounding the rock','Lava shrinking as it cooled','Groundwater dissolving the rock'], 1, 'As lava cools it contracts and cracks, and the cracks work inward to form columnar joints.'],
+  ['Where does the red-brown color of Uluru\'s surface mainly come from?', ['Iron minerals oxidizing','Quartz changing color','Sea salt crystallizing'], 0, 'Once the feldspar-rich sandstone is exposed and weathers, its iron minerals oxidize and stain the surface red-brown.'],
+  ['Which mineral can usually scratch orthoclase?', ['Fluorite','Quartz','Gypsum'], 1, 'Quartz is hardness 7, harder than orthoclase at 6.'],
+  ['Cold, dilute hydrochloric acid usually fizzes most strongly on a fresh surface of which rock?', ['Quartzite','Granite','Limestone'], 2, 'Calcite reacts with the acid and releases carbon dioxide quickly.'],
+  ['Which mineral often has a reddish-brown streak?', ['Hematite','Magnetite','Pyrite'], 0, 'Hematite can look metallic gray on the outside, but its powder is usually reddish brown.'],
+  ['Which peak forest on the map is mainly shaped by limestone dissolving?', ['Zhangjiajie','Guilin karst','Mount Fuji'], 1, 'Water carrying carbon dioxide dissolves limestone along cracks, and over time that builds a peak forest.'],
+  ['Where did most of the sand in Sydney\'s North Head sea cliffs come from?', ['Glaciers','Volcanic ash','Ancient rivers'], 2, 'Triassic rivers carried and deposited the sand, which later cemented into sandstone.']
+] : [
   ['富石英砂岩变成石英岩，主要经历了什么？', ['完全熔融','固态重结晶','再次沉积'], 1, '变质过程中，原有石英颗粒重结晶，形成相互嵌合的晶粒。'],
   ['透明标本有三组不成直角的解理，硬度约为 3。最可能是哪一种？', ['方解石','石英','白云母'], 0, '方解石常裂成菱面体。石英无明显解理，白云母只有一组极完全解理。'],
   ['一套未倒转、连续沉积的岩层中，哪一层最早沉积？', ['顶层','中间层','底层'], 2, '依据地层叠覆原理，后来的沉积物覆盖在早期沉积物上。'],
@@ -104,7 +117,7 @@ test.innerHTML = questions.map(([prompt, choices], i) => `
   <fieldset><legend>${i+1}. ${prompt}</legend>
   ${choices.map((choice,j) => `<label><input required type="radio" name="q${i}" value="${j}">${choice}</label>`).join('')}
   <p hidden></p></fieldset>`).join('') +
-  '<button class="primary">提交答案</button><p id="score" role="status"></p>';
+  '<button class="primary">'+L('提交答案','Submit answers')+'</button><p id="score" role="status"></p>';
 const submit = test.querySelector('button');
 const score = test.querySelector('#score');
 test.addEventListener('submit', event => {
@@ -115,13 +128,13 @@ test.addEventListener('submit', event => {
     const correct = answers.get('q'+i) === String(key);
     if (correct) total++;
     const note = test.querySelectorAll('fieldset p')[i];
-    note.textContent = (correct ? '答对了！' : '正确答案为「'+choices[key]+'」。') + reason;
+    note.textContent = (correct ? L('答对了！','Correct! ') : (EN ? 'The correct answer is “'+choices[key]+'.” ' : '正确答案为「'+choices[key]+'」。')) + reason;
     note.hidden = false;
   });
-  score.textContent = `得分 ${total} / ${questions.length}，请向上查看逐题讲解。`;
+  score.textContent = EN ? `You scored ${total} out of ${questions.length}. Scroll up for the explanation of each question.` : `得分 ${total} / ${questions.length}，请向上查看逐题讲解。`;
   test.querySelectorAll('input').forEach(input => input.disabled = true);
   submit.type = 'reset';
-  submit.textContent = '再试一次';
+  submit.textContent = L('再试一次','Try again');
   score.scrollIntoView({block:'nearest'});
 });
 test.addEventListener('reset', () => {
@@ -129,7 +142,7 @@ test.addEventListener('reset', () => {
   test.querySelectorAll('fieldset p').forEach(note => note.hidden = true);
   score.textContent = '';
   submit.type = 'submit';
-  submit.textContent = '提交答案';
+  submit.textContent = L('提交答案','Submit answers');
   test.querySelector('input').focus();
 });
 
@@ -151,7 +164,7 @@ document.querySelector('.world-tools').hidden = false;
 
 ;(() => {
   const el = id => document.getElementById(id);
-  const clues = ['有沉积层理吗？','有密集气孔、拿起来很轻吗？','有肉眼可辨的交锁晶体吗？','有明暗相间的矿物条带吗？','有沿平行面劈成薄片的特征吗？'];
+  const clues = EN ? ['Does it have sedimentary layering?','Is it full of tiny holes and surprisingly light?','Can you see interlocking crystals with the naked eye?','Does it have alternating light and dark mineral bands?','Does it split into thin sheets along parallel planes?'] : ['有沉积层理吗？','有密集气孔、拿起来很轻吗？','有肉眼可辨的交锁晶体吗？','有明暗相间的矿物条带吗？','有沿平行面劈成薄片的特征吗？'];
   const path = [];
   function advance() {
     const n = path.length;
@@ -163,15 +176,34 @@ document.querySelector('.world-tools').hidden = false;
       return;
     }
     const [layers, holes, crystals, bands, splits] = path;
-    const [name, reason] = holes ? ['浮石','大量气孔与轻盈手感符合岩浆迅速脱气冷却的特征']
-      : bands && crystals ? ['片麻岩','深浅矿物分带，晶粒清晰，符合高程度变质特征']
-      : splits && crystals ? ['片岩','可见晶粒和片理并存，再找找定向排列的云母']
-      : splits && layers ? ['页岩','层理明显且容易顺层分片，再看颗粒是否细如泥']
-      : splits ? ['板岩','晶粒难辨，却有发育的板状劈理']
-      : crystals ? ['花岗岩','晶粒交锁且无明显片理，再核对石英与长石']
-      : layers || bands ? ['砂岩','有层状或带状构造，未见明显交锁晶体，再确认是否有砂粒感']
-      : ['玄武岩','致密细粒、无层理，若颜色深更支持此判断，浅色则需考虑流纹岩'];
-    el('prompt').textContent = '初判 · '+name+'。'+reason+'。';
+    const R = EN ? {
+      pumice:['Pumice','Lots of holes and a light feel fit magma that degassed and cooled fast'],
+      gneiss:['Gneiss','Light and dark mineral bands with clear grains fit high-grade metamorphism'],
+      schist:['Schist','Visible grains plus foliation — now look for aligned mica'],
+      shale:['Shale','Clear layering that splits along the layers — check whether the grains are mud-fine'],
+      slate:['Slate','Grains are hard to pick out, but the slaty cleavage is well developed'],
+      granite:['Granite','Interlocking grains with no obvious foliation — double-check the quartz and feldspar'],
+      sandstone:['Sandstone','Layered or banded, with no clear interlocking crystals — check for a sandy feel'],
+      basalt:['Basalt','Dense, fine-grained, and unlayered; a dark color supports this, while a pale rock points more to rhyolite'],
+    } : {
+      pumice:['浮石','大量气孔与轻盈手感符合岩浆迅速脱气冷却的特征'],
+      gneiss:['片麻岩','深浅矿物分带，晶粒清晰，符合高程度变质特征'],
+      schist:['片岩','可见晶粒和片理并存，再找找定向排列的云母'],
+      shale:['页岩','层理明显且容易顺层分片，再看颗粒是否细如泥'],
+      slate:['板岩','晶粒难辨，却有发育的板状劈理'],
+      granite:['花岗岩','晶粒交锁且无明显片理，再核对石英与长石'],
+      sandstone:['砂岩','有层状或带状构造，未见明显交锁晶体，再确认是否有砂粒感'],
+      basalt:['玄武岩','致密细粒、无层理，若颜色深更支持此判断，浅色则需考虑流纹岩'],
+    };
+    const [name, reason] = holes ? R.pumice
+      : bands && crystals ? R.gneiss
+      : splits && crystals ? R.schist
+      : splits && layers ? R.shale
+      : splits ? R.slate
+      : crystals ? R.granite
+      : layers || bands ? R.sandstone
+      : R.basalt;
+    el('prompt').textContent = EN ? 'First guess · '+name+'. '+reason+'.' : '初判 · '+name+'。'+reason+'。';
     el('locate').onclick = () => {
       search.value = name;
       filterButtons[0].click();
@@ -187,7 +219,7 @@ document.querySelector('.world-tools').hidden = false;
   el('restart').onclick = () => { path.length = 0; advance(); el('prompt').focus(); };
   advance();
 
-  const names = '滑石 石膏 方解石 萤石 磷灰石 正长石 石英 黄玉 刚玉 金刚石 指甲 铜币 钢刀'.split(' ');
+  const names = EN ? ['Talc','Gypsum','Calcite','Fluorite','Apatite','Orthoclase','Quartz','Topaz','Corundum','Diamond','Fingernail','Copper coin','Steel knife'] : '滑石 石膏 方解石 萤石 磷灰石 正长石 石英 黄玉 刚玉 金刚石 指甲 铜币 钢刀'.split(' ');
   const ranks = [1,2,3,4,5,6,7,8,9,10,2.5,3,5.5];
   const sides = [el('left'),el('right')];
   function compare() {
@@ -196,7 +228,8 @@ document.querySelector('.world-tools').hidden = false;
       return select.selectedIndex;
     });
     const [high,low] = ranks[a] > ranks[b] ? [a,b] : [b,a];
-    el('winner').textContent = ranks[a] === ranks[b] ? '平局！同级难分胜负，可能互留浅痕。'
+    el('winner').textContent = ranks[a] === ranks[b] ? L('平局！同级难分胜负，可能互留浅痕。','A tie! Same hardness, so neither clearly wins — they may leave faint marks on each other.')
+      : EN ? names[high]+' wins! It can usually scratch '+names[low].toLowerCase()+'; the other way around is much harder.'
       : names[high]+'胜出！通常能划伤'+names[low]+'，反过来就难了。';
   }
   sides.forEach((select,i) => {
@@ -206,7 +239,7 @@ document.querySelector('.world-tools').hidden = false;
   });
   compare();
   const glass = el('glass');
-  el('acid').onchange = () => { glass.replaceChildren(); el('reaction').textContent='换好标本了，再滴一次试试。'; };
+  el('acid').onchange = () => { glass.replaceChildren(); el('reaction').textContent=L('换好标本了，再滴一次试试。','New sample in place — add another drop and see.'); };
   el('drop').onclick = () => {
     const i = el('acid').selectedIndex;
     glass.replaceChildren();
@@ -216,6 +249,6 @@ document.querySelector('.world-tools').hidden = false;
       bubble.style.animationDelay = Math.random()+'s';
       glass.append(bubble);
     }
-    el('reaction').textContent = ['剧烈起泡！方解石与酸反应，释放二氧化碳。','微弱或难以察觉。白云石在冷稀酸中反应慢，粉末更明显。','基本无气泡。石英和长石遇冷稀酸不放出二氧化碳。','基本无气泡。主要成分石英不属于碳酸盐。'][i];
+    el('reaction').textContent = (EN ? ['Strong fizzing! Calcite reacts with the acid and releases carbon dioxide.','Weak or barely noticeable. Dolomite reacts slowly in cold, dilute acid; powdered dolomite reacts more clearly.','Basically no bubbles. Quartz and feldspar do not release carbon dioxide in cold, dilute acid.','Basically no bubbles. Quartz, the main ingredient, is not a carbonate.'] : ['剧烈起泡！方解石与酸反应，释放二氧化碳。','微弱或难以察觉。白云石在冷稀酸中反应慢，粉末更明显。','基本无气泡。石英和长石遇冷稀酸不放出二氧化碳。','基本无气泡。主要成分石英不属于碳酸盐。'])[i];
   };
 })();
