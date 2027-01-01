@@ -16,8 +16,8 @@
 <meta property="og:image" content="https://globalrock.github.io/assets/geo-uluru.webp">
 <meta property="og:image:alt" content="乌鲁鲁的红褐色岩体">
 <title>地球剖面｜野外地质博物馆</title>
-<link rel="stylesheet" href="assets/geology.css?v=20270101lab1">
-<script src="assets/geology.js?v=20270101lab1" defer></script>
+<link rel="stylesheet" href="assets/geology.css?v=20270101lab2">
+<script src="assets/geology.js?v=20270101lab2" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "花岗岩和大理岩怎么区分？", "acceptedAnswer": {"@type": "Answer", "text": "花岗岩常有透明灰色石英、浅色长石与深色云母交错。大理岩多由方解石或白云石重结晶而成，常见糖粒状断面。单看花纹容易误判。"}}, {"@type": "Question", "name": "石灰岩怎么认？", "acceptedAnswer": {"@type": "Answer", "text": "先找贝壳碎片或细密的灰色基质。富方解石的石灰岩遇冷稀盐酸通常明显起泡，但大理岩也可能起泡，还要看沉积结构。"}}, {"@type": "Question", "name": "莫氏硬度是什么？", "acceptedAnswer": {"@type": "Answer", "text": "它用矿物之间能否互相划伤来排序，从滑石的一级到金刚石的十级。级差不等，硬度也不能代表抗摔能力。"}}, {"@type": "Question", "name": "浮石为什么能浮在水上？", "acceptedAnswer": {"@type": "Answer", "text": "岩浆迅速冷却，把气泡留在岩石中。含气孔隙足够多时，整块岩石的平均密度低于水。连通孔进水后，有些浮石会下沉。"}}, {"@type": "Question", "name": "悉尼海崖是什么岩石？", "acceptedAnswer": {"@type": "Answer", "text": "悉尼港北角常见三叠纪霍克斯伯里砂岩。古河流堆积的砂层固结成岩，后来海浪沿裂隙侵蚀出陡壁。其他岸段的岩性可能不同。"}}, {"@type": "Question", "name": "野外捡石头要注意什么？", "acceptedAnswer": {"@type": "Answer", "text": "先查当地采集规则和土地许可。保护区以拍照记录为主，远离崖脚和落石带，留意潮位，不敲露头、不滴酸。"}}]}</script>
 </head>
 <body>
@@ -145,7 +145,7 @@
 <p>硬度表示抵抗刻划的能力，级差并不等距。普通玻璃约为 5.5，石英能刻划它，方解石通常不能。只在获准用于实验的样品上测试，擦去粉末后再检查是否留下凹痕。</p></div></section>
 <section id="lab" class="hall wrap">
 <p class="eyebrow">互动实验室</p><h2>从一条线索开始</h2>
-<p class="lab-intro">三个小实验，动手试：看线索认岩石、让矿物互相划、给岩石滴一滴酸看它冒不冒泡。</p>
+<p class="lab-intro">先看真实实验照片和视频，再自己动手选：看线索认岩石、比谁更硬、猜哪块岩石遇酸冒泡。</p>
 <div class="benches">
 <article class="bench">
 <h3>岩石鉴定向导</h3>
@@ -161,15 +161,25 @@
 <p>观察已有断面即可。简化向导只给候选，复杂样品需结合产地与成分复核。</p></article>
 <article class="bench">
 <h3>莫氏硬度擂台</h3>
+<figure class="real-photo">
+<img src="assets/lab-mohs-kit.webp" alt="真实的莫氏硬度工具盒，十格里按 1 到 10 放着滑石到金刚石的标本">
+<figcaption>真实工具盒：十格标本从 1 滑石排到 10 金刚石，地质学家就拿它们互相划。照片 Hannes Grobe · CC BY 3.0</figcaption>
+</figure>
+<div class="video-card" data-video="K7SZGVeSoC0" data-start="315">
+<img src="assets/lab-video-hardness.webp" alt="真实划痕实验视频封面：指甲划石膏，旁边是莫氏硬度表">
+<button class="video-play" aria-label="播放真实划痕实验视频">▶</button>
+<p><strong>看真实实验</strong>：从 5:15 起是实操——指甲划石膏、钢刀划方解石，一道一道划给你看（法语讲解，看动作就懂）。</p>
+</div>
+<p class="howto"><strong>真实做法</strong>：① 在新鲜面上用力划一道；② 擦掉粉末；③ 还留着凹痕，才算划伤——硬的划伤软的，就这么简单。</p>
 <div class="duel" aria-hidden="true">
 <div class="fighter" id="fighter-a">
-<div class="fighter-photo"><img alt=""><span class="fighter-initial"></span><i class="scratch"></i><b class="win-ribbon">胜</b></div>
+<div class="fighter-photo"><img alt=""><span class="fighter-initial"></span></div>
 <strong class="fighter-name"></strong><span class="fighter-rank"></span>
 <div class="rank-track"><div class="rank"></div></div>
 </div>
 <div class="vs">VS</div>
 <div class="fighter" id="fighter-b">
-<div class="fighter-photo"><img alt=""><span class="fighter-initial"></span><i class="scratch"></i><b class="win-ribbon">胜</b></div>
+<div class="fighter-photo"><img alt=""><span class="fighter-initial"></span></div>
 <strong class="fighter-name"></strong><span class="fighter-rank"></span>
 <div class="rank-track"><div class="rank"></div></div>
 </div>
@@ -178,26 +188,26 @@
 <label>甲方<select id="left"></select></label>
 <label>乙方<select id="right"></select></label>
 </div>
-<button id="duel-btn" class="primary">划一下，看谁留痕</button>
 <p id="winner" role="status"></p>
 <div class="mohs-scale" aria-hidden="true"><span class="scale-marker marker-a">甲</span><span class="scale-marker marker-b">乙</span><div class="scale-ticks"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></div></div>
-<p>指甲、铜币和钢刀取近似值，合金与热处理会改变结果。擦掉粉末后仍有凹痕才算划伤。</p></article>
+<p>指甲、铜币和钢刀取近似值，合金与热处理会改变结果。</p></article>
 <article class="bench">
-<h3>酸滴实验模拟</h3>
+<h3>酸滴实验</h3>
+<div class="video-card" data-video="j9wow32ZK04">
+<img src="assets/lab-video-acid.webp" alt="真实酸滴实验视频封面：手拿滴瓶往岩石上滴稀盐酸">
+<button class="video-play" aria-label="播放真实酸滴实验视频">▶</button>
+<p><strong>看真实实验</strong>：同一瓶稀盐酸，滴石灰岩立刻冒泡，滴燧石毫无动静——对比着看最清楚（日语讲解，看气泡就懂）。</p>
+</div>
+<figure class="real-photo">
+<img src="assets/lab-acid-reaction.webp" alt="真实照片特写：稀盐酸滴在石灰岩上，表面布满细密气泡">
+<figcaption>真实特写：酸滴在石灰岩上，气泡就是放出的二氧化碳。照片 Alessandro e Damiano · CC BY 4.0</figcaption>
+</figure>
+<p class="howto"><strong>真实做法</strong>：① 在新鲜岩面滴一滴冷稀盐酸；② 盯着看十几秒；③ 冒泡 = 含碳酸盐，多半是石灰岩。</p>
 <div class="acid-rocks" role="group" aria-label="选择岩石">
 <button data-acid="0" aria-pressed="true">石灰岩</button><button data-acid="1" aria-pressed="false">白云岩</button><button data-acid="2" aria-pressed="false">花岗岩</button><button data-acid="3" aria-pressed="false">石英岩</button>
 </div>
-<div class="acid-stage" aria-hidden="true">
-<img id="acid-img" src="assets/rock-3.jpg" alt="">
-<svg class="dropper" viewBox="0 0 40 90" aria-hidden="true"><rect x="14" y="0" width="12" height="16" rx="6" fill="#8fdbf2"/><path d="M16 16h8l3 34-7 26-7-26z" fill="#d9f3fb" opacity=".85"/><path d="M17 34h6l1.6 16-4.6 17-4.6-17z" fill="#8fdbf2"/></svg>
-<span id="droplet"></span>
-<div id="glass"></div>
-<span id="acid-verdict"></span>
-</div>
-<button id="drop" class="primary">滴一滴稀盐酸</button>
-<div class="fizz-meter"><span>气泡强度</span><div class="fizz-track"><div id="fizz-fill"></div></div><b id="fizz-label">还没滴</b></div>
-<p id="reaction" role="status">观察冷稀盐酸接触新鲜岩面的变化。</p>
-<p>仅供模拟。酸液有腐蚀性，野外不要随意滴酸，保护露头。</p></article>
+<p id="reaction" role="status"></p>
+<p>仅供观看学习。酸液有腐蚀性，野外不要随意滴酸，保护露头。</p></article>
 </div></section>
 <section id="catalog" class="hall wrap"><p class="eyebrow">矿物图鉴 · 12 件标本</p><h2>找出晶面上的线索</h2><p>硬度取常见值，家族中的不同成员会有差异。照片均已缩放或转码，沿用各自原许可。</p><div class="gallery"><figure><img loading="lazy" src="assets/mineral-quartz.webp" alt="石英标本"><figcaption><h3>石英</h3><b>硬度 7 · 玻璃光泽</b><p>六方柱尖端常有锥面，破口像贝壳。<br>用途 · 石英玻璃</p><small><a href="https://commons.wikimedia.org/wiki/File:Quartz_Br%C3%A9sil.jpg">原图</a> · Didier Descouens · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
 <figure><img loading="lazy" src="assets/mineral-feldspar.webp" alt="长石标本"><figcaption><h3>长石</h3><b>硬度 6–6.5 · 玻璃光泽</b><p>图中正长石有两组近直交解理。<br>用途 · 陶瓷釉料</p><small><a href="https://commons.wikimedia.org/wiki/File:OrthoclaseBresil.jpg">原图</a> · Didier Descouens · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
