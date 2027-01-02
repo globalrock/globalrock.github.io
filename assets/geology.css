@@ -427,3 +427,29 @@ html[lang^="en"] .brand{font-size:.98rem;white-space:nowrap}
 .video-card p a{color:var(--sand);font-weight:700}
 .benches .video-card .video-play{background:rgba(200,30,30,.94);color:#fff}
 .benches .video-card .video-play:hover{background:#e02b2b}
+
+/* ---- ID cards + Mystery Rock (2027-01-02) ---- */
+.id-card{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:10px 0;padding:10px 12px;background:rgba(237,195,152,.12);border:1px solid var(--paper-line,#b9ad99);border-radius:4px}
+.id-card div{min-width:0}
+.id-card dt{font:700 .68rem/1.5 var(--mono);letter-spacing:.08em;opacity:.75}
+.id-card dd{margin:0;font-size:.84rem;line-height:1.55}
+.gallery .id-card{border-color:var(--line)}
+.mystery-box{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(16px,3vw,36px);align-items:start;margin-top:18px}
+.mystery-stage{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg)}
+.mystery-stage img{width:100%;aspect-ratio:1.45;object-fit:cover}
+.mystery-stage figcaption{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;font:700 .78rem/1.5 var(--mono);color:var(--sand)}
+.mystery-side ol{margin:0 0 14px;padding-left:1.4em;display:grid;gap:8px}
+.mystery-side ol:empty{display:none}
+.mystery-side li{line-height:1.65}
+#mystery-clue-btn{min-height:46px;padding:0 16px;border:1px solid var(--sand);border-radius:3px;background:transparent;color:var(--sand);font-weight:750}
+#mystery-clue-btn:hover:not(:disabled){background:rgba(237,195,152,.15)}
+#mystery-clue-btn:disabled{opacity:.45;cursor:default}
+#mystery-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+#mystery-options button{min-height:52px;padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);font-weight:700}
+#mystery-options button:hover:not(:disabled){border-color:var(--sand)}
+#mystery-options button.right{border-color:#7fc97f;background:rgba(90,160,90,.22)}
+#mystery-options button.wrong{border-color:#d97b6c;background:rgba(190,80,60,.2)}
+#mystery-options button:disabled{cursor:default;opacity:.85}
+#mystery-feedback{line-height:1.75;min-height:1.75em}
+#mystery-next{border:0;margin-top:6px}
+@media (max-width:760px){.mystery-box{grid-template-columns:minmax(0,1fr)}.id-card{grid-template-columns:1fr}}

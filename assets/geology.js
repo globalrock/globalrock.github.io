@@ -315,3 +315,127 @@ document.querySelector('.world-tools').hidden = false;
     };
   });
 })();
+
+/* ---- Mystery Rock Challenge: unknown specimen, clues, elimination ---- */
+(() => {
+  const box = document.querySelector('#mystery-box');
+  if (!box) return;
+  const ASSET = EN ? '../assets/' : 'assets/';
+  const cases = [
+    { img:'rock-9.webp', answer:0,
+      options:[L('浮石','Pumice'),L('多孔玄武岩','Vesicular basalt'),L('砂岩','Sandstone'),L('燧石','Chert')],
+      clues:[L('拿在手里轻得不像石头。','It feels far too light for a rock.'),
+             L('表面全是气孔，孔壁薄得像泡沫。','It is full of bubbles with foam-thin walls.'),
+             L('放进水里，它先漂着。','Dropped in water, it floats at first.')],
+      why:L('气孔占了大部分体积，平均密度比水小——这是浮石。多孔玄武岩也有气孔，但沉得多，沉底没商量。','Bubbles take up most of its volume, so its average density is below water — that is pumice. Vesicular basalt has bubbles too, but it is far heavier and sinks.') },
+    { img:'rock-3.jpg', answer:1,
+      options:[L('砂岩','Sandstone'),L('石灰岩','Limestone'),L('花岗岩','Granite'),L('板岩','Slate')],
+      clues:[L('断面上密密麻麻全是贝壳碎片。','The broken surface is packed with shell fragments.'),
+             L('钢刀能划动它，不算硬。','A steel knife scratches it; it is not very hard.'),
+             L('滴一滴冷稀盐酸，立刻冒泡。','A drop of cold dilute acid fizzes at once.')],
+      why:L('贝壳碎片＋遇酸冒泡，是石灰岩的招牌。砂岩看的是砂粒，花岗岩有嵌合的晶粒，板岩会裂成薄板——都对不上。','Shell fragments plus fizzing in acid is limestone\u2019s signature. Sandstone shows sand grains, granite interlocking crystals, slate flat sheets — none fit.') },
+    { img:'rock-5.jpg', answer:2,
+      options:[L('花岗岩','Granite'),L('页岩','Shale'),L('片麻岩','Gneiss'),L('大理岩','Marble')],
+      clues:[L('深色和浅色矿物排成弯曲的条带。','Dark and light minerals form wavy bands.'),
+             L('晶粒粗，肉眼分得清石英和长石。','Crystals are coarse; quartz and feldspar are easy to tell apart.'),
+             L('条带不是沉积层，是变质时矿物重新排列的。','The bands are not sedimentary layers; minerals rearranged during metamorphism.')],
+      why:L('粗晶＋深浅条带＝片麻岩。花岗岩成分相近但没有条带；页岩的层是沉积的，颗粒也细得多。','Coarse crystals plus light/dark banding means gneiss. Granite is similar in makeup but unbanded; shale layers are sedimentary and far finer.') },
+    { img:'rock-8.webp', answer:0,
+      options:[L('黑曜石','Obsidian'),L('燧石','Chert'),L('煤','Coal'),L('玄武岩','Basalt')],
+      clues:[L('通体漆黑，表面像玻璃一样反光。','Jet black, with a glassy shine.'),
+             L('断口是一圈圈贝壳纹，边缘锋利。','The fracture shows shell-like ripples with sharp edges.'),
+             L('找不到任何晶体——它冷却得太快。','No crystals at all — it cooled too fast.')],
+      why:L('天然玻璃就是黑曜石：熔岩骤冷，晶体来不及长。燧石也硬，但不透明、没玻璃光泽；煤轻得多，还能燃烧。','Natural glass is obsidian: lava chilled so fast crystals never grew. Chert is hard too but opaque; coal is much lighter and burns.') },
+    { img:'rock-2.jpg', answer:3,
+      options:[L('石英岩','Quartzite'),L('砾岩','Conglomerate'),L('石灰岩','Limestone'),L('砂岩','Sandstone')],
+      clues:[L('近看全是砂粒，颗粒边界清清楚楚。','Up close it is all sand grains with clear boundaries.'),
+             L('露头上有倾斜的细层，像古河床的痕迹。','The outcrop shows tilted fine layers, like an old riverbed.'),
+             L('悉尼海崖就是这种岩石。','Sydney\u2019s sea cliffs are made of this rock.')],
+      why:L('砂粒＋层理＝砂岩，悉尼的霍克斯伯里砂岩正是古河流堆积的。石英岩的裂纹会穿过颗粒，砾岩的颗粒要大得多。','Sand grains plus layering means sandstone — Sydney\u2019s Hawkesbury sandstone is exactly that, laid down by ancient rivers. Quartzite cracks through grains; conglomerate grains are far bigger.') },
+    { img:'mineral-pyrite.webp', answer:1,
+      options:[L('真金','Real gold'),L('黄铁矿','Pyrite'),L('黄铜矿','Chalcopyrite'),L('赤铁矿','Hematite')],
+      clues:[L('金光闪闪，晶面上有平行细纹。','It glitters gold, with fine parallel lines on the crystal faces.'),
+             L('在瓷板上一划，条痕是绿黑色的。','On a streak plate it leaves a greenish-black streak.'),
+             L('锤子一敲，它碎了——没有延展性。','Hit it and it shatters — no malleability.')],
+      why:L('“愚人金”黄铁矿：条痕绿黑、性脆。真金的条痕是金黄色，还能压扁不碎——两条就能排除。','Fool\u2019s gold, pyrite: greenish-black streak and brittle. Real gold streaks yellow and flattens without breaking — two clues rule it out.') },
+  ];
+  const img = document.querySelector('#mystery-img');
+  const progress = document.querySelector('#mystery-progress');
+  const scoreEl = document.querySelector('#mystery-score');
+  const clueList = document.querySelector('#mystery-clues');
+  const clueBtn = document.querySelector('#mystery-clue-btn');
+  const optionsEl = document.querySelector('#mystery-options');
+  const feedback = document.querySelector('#mystery-feedback');
+  const nextBtn = document.querySelector('#mystery-next');
+  let idx = 0, cluesShown = 0, score = 0, answered = false;
+
+  function render() {
+    const c = cases[idx];
+    answered = false; cluesShown = 0;
+    img.src = ASSET + c.img;
+    img.alt = L('神秘标本照片，名称暂时保密','Mystery specimen photo, name withheld for now');
+    progress.textContent = L(`标本 ${idx + 1} / ${cases.length}`, `Specimen ${idx + 1} of ${cases.length}`);
+    scoreEl.textContent = L(`得分 ${score}`, `Score ${score}`);
+    clueList.innerHTML = '';
+    feedback.textContent = L('先看照片，心里有候选了再揭线索——线索越少，分越高。','Study the photo first. Reveal clues only when you need them — fewer clues, more points.');
+    clueBtn.disabled = false;
+    clueBtn.textContent = L('揭开一条线索','Reveal a clue');
+    nextBtn.hidden = true;
+    optionsEl.innerHTML = '';
+    c.options.forEach((label, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = label;
+      b.onclick = () => answer(i, b);
+      optionsEl.appendChild(b);
+    });
+  }
+  clueBtn.onclick = () => {
+    const c = cases[idx];
+    if (answered || cluesShown >= c.clues.length) return;
+    const li = document.createElement('li');
+    li.textContent = c.clues[cluesShown++];
+    clueList.appendChild(li);
+    if (cluesShown >= c.clues.length) {
+      clueBtn.disabled = true;
+      clueBtn.textContent = L('线索揭完了','No clues left');
+    }
+  };
+  function answer(i, btn) {
+    if (answered) return;
+    answered = true;
+    const c = cases[idx];
+    const right = i === c.answer;
+    const points = right ? (4 - cluesShown) : 0;
+    score += points;
+    [...optionsEl.children].forEach((b, j) => {
+      b.disabled = true;
+      if (j === c.answer) b.classList.add('right');
+      else if (j === i) b.classList.add('wrong');
+    });
+    clueBtn.disabled = true;
+    img.alt = c.options[c.answer];
+    scoreEl.textContent = L(`得分 ${score}`, `Score ${score}`);
+    feedback.textContent = (right
+      ? L(`鉴定正确，+${points} 分。`, `Correct ID, +${points} points. `)
+      : L(`这次认错了，答案是${c.options[c.answer]}。`, `Not this time — it is ${c.options[c.answer]}. `)) + c.why;
+    nextBtn.hidden = false;
+    nextBtn.textContent = idx + 1 < cases.length
+      ? L('下一件标本','Next specimen')
+      : L('看最终得分','See your final score');
+    nextBtn.focus();
+  }
+  let finished = false;
+  nextBtn.onclick = () => {
+    if (finished) { finished = false; idx = 0; score = 0; render(); return; }
+    if (idx + 1 < cases.length) { idx++; render(); return; }
+    finished = true;
+    const max = cases.length * 4;
+    progress.textContent = L('挑战完成','Challenge complete');
+    feedback.textContent = L(`最终得分 ${score} / ${max}。`, `Final score: ${score} of ${max}. `) +
+      (score >= max - 4 ? L('地质学家的眼睛——线索没揭几条就认出来了。','A geologist\u2019s eye — you barely needed the clues.')
+        : score >= max / 2 ? L('不错，鉴定身份证再翻一遍，下次能更少用线索。','Solid. One more pass through the ID cards and you will need fewer clues.')
+        : L('没关系，回到图鉴把身份证看一遍，再来挑战。','No worries — revisit the ID cards in the guide, then try again.'));
+    nextBtn.textContent = L('再来一轮','Play again');
+  };
+  render();
+})();
