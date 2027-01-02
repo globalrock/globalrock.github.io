@@ -439,3 +439,21 @@ document.querySelector('.world-tools').hidden = false;
   };
   render();
 })();
+
+/* ---- Sydney field checklist ---- */
+(() => {
+  const box = document.querySelector('#field-check');
+  if (!box) return;
+  const boxes = [...box.querySelectorAll('input[type="checkbox"]')];
+  const status = document.querySelector('#field-check-status');
+  function update() {
+    const found = boxes.filter(b => b.checked).length;
+    boxes.forEach(b => b.closest('label').classList.toggle('done', b.checked));
+    status.textContent = found === boxes.length
+      ? L(`已找到 ${found} / ${boxes.length} · 全齐了，你已经会用地质学家的眼睛看悉尼了。`,
+          `Found ${found} of ${boxes.length} · That's all of them — you're seeing Sydney with a geologist's eyes.`)
+      : L(`已找到 ${found} / ${boxes.length}`, `Found ${found} of ${boxes.length}`);
+  }
+  boxes.forEach(b => b.addEventListener('change', update));
+  update();
+})();
