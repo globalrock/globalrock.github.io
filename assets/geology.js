@@ -457,3 +457,43 @@ document.querySelector('.world-tools').hidden = false;
   boxes.forEach(b => b.addEventListener('change', update));
   update();
 })();
+
+/* ---- Thin-section PPL/XPL compare ---- */
+(() => {
+  const stage = document.querySelector('.thin-stage');
+  if (!stage) return;
+  const ASSET = EN ? '../assets/' : 'assets/';
+  const specimens = [
+    { ppl:'thin-hyalo-ppl.webp', xpl:'thin-hyalo-xpl.webp',
+      caption:L('玻璃碎屑岩：熔岩遇水骤冷炸成的玻璃碎块。单偏光下碎块发白；正交偏光下玻璃没有晶体结构，整片变黑，只有里面的小晶体亮起来——黑得最彻底的，往往是玻璃。',
+        'Hyaloclastite: glass shards from lava shattered by sudden chilling in water. In plane-polarized light the shards look pale; under crossed polars the glass, having no crystal structure, goes completely black while tiny crystals inside light up. The blackest thing in view is often glass.'),
+      credit:'<a href="https://commons.wikimedia.org/wiki/File:Hyaloklastit_1_LPL.jpg">Hyaloklastit LPL</a> / <a href="https://commons.wikimedia.org/wiki/File:Hyaloklastit_1_XPL.jpg">XPL</a> · Ringwoodit · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>' },
+    { ppl:'thin-schal-ppl.webp', xpl:'thin-schal-xpl.webp',
+      caption:L('多孔熔岩碎块（Schalstein，德国拉恩-迪尔地区）：气孔被后来生成的方解石和层状硅酸盐填满。正交偏光下碳酸盐亮起彩色干涉色，气孔的轮廓反而更清楚。',
+        'Vesicular lava fragments (Schalstein, Lahn-Dill area, Germany): gas bubbles later filled with calcite and sheet silicates. Under crossed polars the carbonate lights up with interference colors and the bubble outlines stand out even more clearly.'),
+      credit:'<a href="https://commons.wikimedia.org/wiki/File:Schalstein_LPL.jpg">Schalstein LPL</a> / <a href="https://commons.wikimedia.org/wiki/File:Schalstein_XPL.jpg">XPL</a> · Ringwoodit · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>' },
+    { ppl:'thin-spilit-ppl.webp', xpl:'thin-spilit-xpl.webp',
+      caption:L('细碧岩：海底玄武岩被海水蚀变后的样子。单偏光下只是一片灰绿；正交偏光下，密密麻麻的长石小板条现出灰白条纹——细粒岩石的秘密都在镜下。',
+        'Spilite: submarine basalt altered by seawater. In plane-polarized light it is just gray-green; under crossed polars, dense little feldspar laths show gray-white striping — the secrets of fine-grained rocks live under the microscope.'),
+      credit:'<a href="https://commons.wikimedia.org/wiki/File:Spilit_LPL.jpg">Spilit LPL</a> / <a href="https://commons.wikimedia.org/wiki/File:Spilit_XPL.jpg">XPL</a> · Ringwoodit · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>' },
+  ];
+  const ppl = document.querySelector('#thin-ppl');
+  const xpl = document.querySelector('#thin-xpl');
+  const slider = document.querySelector('#thin-slider');
+  const caption = document.querySelector('#thin-caption');
+  const credit = document.querySelector('#thin-credit');
+  const buttons = [...document.querySelectorAll('[data-thin]')];
+  function show(i) {
+    const s = specimens[i];
+    ppl.src = ASSET + s.ppl;
+    xpl.src = ASSET + s.xpl;
+    caption.textContent = s.caption;
+    credit.innerHTML = s.credit;
+    buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+  }
+  buttons.forEach((b, i) => b.onclick = () => show(i));
+  slider.addEventListener('input', () => {
+    xpl.style.clipPath = `inset(0 0 0 ${slider.value}%)`;
+  });
+  show(0);
+})();

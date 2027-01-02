@@ -474,3 +474,18 @@ html[lang^="en"] .brand{font-size:.98rem;white-space:nowrap}
 #field-check-status{font:700 .85rem/1.5 var(--mono);color:var(--sand)}
 @media (max-width:860px){.local-cards{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.local-card{grid-template-columns:minmax(0,1fr)}.local-card img{min-height:0;aspect-ratio:1.8}}
+
+/* ---- Thin-section microscope (2027-01-02) ---- */
+.thin-box{margin:20px 0 30px}
+.thin-stage{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#111}
+.thin-stage img{width:100%;aspect-ratio:1.5;object-fit:cover}
+#thin-xpl{position:absolute;inset:0;height:100%;clip-path:inset(0 0 0 50%)}
+.thin-tag{position:absolute;top:10px;padding:3px 9px;border-radius:3px;background:rgba(20,24,24,.78);color:var(--sand);font:700 .72rem/1.6 var(--mono)}
+.thin-tag-l{left:10px}.thin-tag-r{right:10px}
+#thin-slider{width:100%;min-height:44px;accent-color:var(--sand);cursor:pointer}
+.thin-controls{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}
+.thin-controls button{min-height:46px;padding:0 16px;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--ink);font-weight:700}
+.thin-controls button[aria-pressed="true"]{border-color:var(--sand);color:var(--sand)}
+#thin-caption{line-height:1.8;max-width:67em}
+.thin-credit{color:var(--mute);font-size:.82rem;margin-top:6px}
+.thin-credit a{color:var(--sand)}
